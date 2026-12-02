@@ -28,24 +28,40 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblImageSplash = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
         txtBrain = new javax.swing.JLabel();
         txtTraining = new javax.swing.JLabel();
         txtBookStore = new javax.swing.JLabel();
+        lblImageSplash = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblImageSplash.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/eddu/espe/projectBookstore/GraphicalUserInterface/IconsAndImages/splash_1.png"))); // NOI18N
+        txtBrain.setFont(new java.awt.Font("Serif", 3, 55)); // NOI18N
+        txtBrain.setForeground(new java.awt.Color(44, 42, 80));
+        txtBrain.setText("Brain");
+        jPanel1.add(txtBrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 180, 370, 100));
+
+        txtTraining.setFont(new java.awt.Font("Serif", 3, 55)); // NOI18N
+        txtTraining.setForeground(new java.awt.Color(44, 42, 80));
+        txtTraining.setText("Training");
+        jPanel1.add(txtTraining, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 250, 340, 90));
+
+        txtBookStore.setFont(new java.awt.Font("Serif", 3, 55)); // NOI18N
+        txtBookStore.setForeground(new java.awt.Color(44, 42, 80));
+        txtBookStore.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        txtBookStore.setText("Book Store");
+        jPanel1.add(txtBookStore, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 320, 310, 80));
+
+        lblImageSplash.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/GraphicalUserInterface/IconsAndImages/Splash.gif"))); // NOI18N
         lblImageSplash.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblImageSplashMouseClicked(evt);
             }
         });
-        jPanel1.add(lblImageSplash, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 450, 480));
+        jPanel1.add(lblImageSplash, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 450, 480));
 
         jPanel2.setBackground(new java.awt.Color(44, 42, 80));
         jPanel2.setForeground(new java.awt.Color(106, 125, 160));
@@ -63,22 +79,6 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 500));
 
-        txtBrain.setFont(new java.awt.Font("Serif", 3, 55)); // NOI18N
-        txtBrain.setForeground(new java.awt.Color(44, 42, 80));
-        txtBrain.setText("Brain");
-        jPanel1.add(txtBrain, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 140, 370, 100));
-
-        txtTraining.setFont(new java.awt.Font("Serif", 3, 55)); // NOI18N
-        txtTraining.setForeground(new java.awt.Color(44, 42, 80));
-        txtTraining.setText("Training");
-        jPanel1.add(txtTraining, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 210, 340, 90));
-
-        txtBookStore.setFont(new java.awt.Font("Serif", 3, 55)); // NOI18N
-        txtBookStore.setForeground(new java.awt.Color(44, 42, 80));
-        txtBookStore.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        txtBookStore.setText("Book Store");
-        jPanel1.add(txtBookStore, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 280, 310, 80));
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -87,16 +87,15 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 10, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void lblImageSplashMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblImageSplashMouseClicked
-    
+        this.dispose();
+        new FrmLogIn().setVisible(true);
     }//GEN-LAST:event_lblImageSplashMouseClicked
 
     /**

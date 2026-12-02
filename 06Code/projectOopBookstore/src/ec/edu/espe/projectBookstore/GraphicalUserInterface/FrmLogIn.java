@@ -49,7 +49,7 @@ public class FrmLogIn extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(44, 42, 80));
 
         lblImageLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblImageLogin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/eddu/espe/projectBookstore/GraphicalUserInterface/IconsAndImages/Img_LogIn.png"))); // NOI18N
+        lblImageLogin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/GraphicalUserInterface/IconsAndImages/Img_LogIn.png"))); // NOI18N
 
         lblBrainTraining.setFont(new java.awt.Font("Serif", 0, 36)); // NOI18N
         lblBrainTraining.setForeground(new java.awt.Color(237, 230, 211));
@@ -90,7 +90,7 @@ public class FrmLogIn extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(254, 253, 243));
 
         lblImgLogoLogIn.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblImgLogoLogIn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/eddu/espe/projectBookstore/GraphicalUserInterface/IconsAndImages/Img_LogoLogIn.png"))); // NOI18N
+        lblImgLogoLogIn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/GraphicalUserInterface/IconsAndImages/Img_LogoLogIn.png"))); // NOI18N
 
         lblUser.setFont(new java.awt.Font("Serif", 1, 24)); // NOI18N
         lblUser.setText("User");
