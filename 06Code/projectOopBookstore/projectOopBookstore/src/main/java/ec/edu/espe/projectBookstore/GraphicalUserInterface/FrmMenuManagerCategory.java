@@ -4,6 +4,8 @@
  */
 package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 
+import ec.edu.espe.projectBookstore.controller.CollectionTableUpdater;
+
 /**
  *
  * @author Michael
@@ -11,6 +13,7 @@ package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 public class FrmMenuManagerCategory extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuManagerCategory.class.getName());
+   private CollectionTableUpdater categoryUpdater;
 
     /**
      * Creates new form FrmAuthors
@@ -18,6 +21,11 @@ public class FrmMenuManagerCategory extends javax.swing.JFrame {
     public FrmMenuManagerCategory() {
         initComponents();
         scrllListCategory.setOpaque(false);
+       categoryUpdater = new CollectionTableUpdater(
+        tblCategory, "Categories",
+        new String[] {"id", "name", "description"},   
+        new String[] {"ID", "Tittle", "Description"});
+        categoryUpdater.start();
         
     }
 
@@ -37,6 +45,7 @@ public class FrmMenuManagerCategory extends javax.swing.JFrame {
         txtClose = new javax.swing.JButton();
         txtEdit = new javax.swing.JButton();
         scrllListCategory = new javax.swing.JScrollPane();
+        tblCategory = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,6 +60,19 @@ public class FrmMenuManagerCategory extends javax.swing.JFrame {
         txtClose.addActionListener(this::txtCloseActionPerformed);
 
         txtEdit.setText("Edit");
+
+        tblCategory.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        scrllListCategory.setViewportView(tblCategory);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -141,6 +163,7 @@ public class FrmMenuManagerCategory extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane scrllListCategory;
+    private javax.swing.JTable tblCategory;
     private javax.swing.JButton txtAdd;
     private javax.swing.JButton txtClose;
     private javax.swing.JButton txtEdit;

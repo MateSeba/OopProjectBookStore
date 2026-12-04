@@ -4,6 +4,9 @@
  */
 package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 
+import ec.edu.espe.projectBookstore.controller.CollectionListUpdater;
+import ec.edu.espe.projectBookstore.controller.CollectionTableUpdater;
+
 /**
  *
  * @author Michael
@@ -11,13 +14,22 @@ package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 public class FrmMenuManagerAuthors extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuManagerAuthors.class.getName());
-
+    private CollectionTableUpdater authorUpdater;
     /**
      * Creates new form FrmAuthors
      */
     public FrmMenuManagerAuthors() {
         initComponents();
-        scrllListAuthors.setOpaque(false);
+        tblAuthors.setOpaque(false);
+        authorUpdater = new CollectionTableUpdater(
+        tblAuthor, "Authors",
+        new String[] {"id", "name", "nationality", "biography"},   
+        new String[] {"ID", "Name", "Nationality", "Biography"});
+        authorUpdater.start();
+        tblAuthor.getColumnModel().getColumn(0).setPreferredWidth(50);   
+        tblAuthor.getColumnModel().getColumn(1).setPreferredWidth(200);  
+        tblAuthor.getColumnModel().getColumn(2).setPreferredWidth(120);
+        tblAuthor.getColumnModel().getColumn(3).setPreferredWidth(400);
         
     }
 
@@ -36,7 +48,8 @@ public class FrmMenuManagerAuthors extends javax.swing.JFrame {
         txtSearch = new javax.swing.JButton();
         txtClose = new javax.swing.JButton();
         txtEdit = new javax.swing.JButton();
-        scrllListAuthors = new javax.swing.JScrollPane();
+        tblAuthors = new javax.swing.JScrollPane();
+        tblAuthor = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -52,6 +65,19 @@ public class FrmMenuManagerAuthors extends javax.swing.JFrame {
 
         txtEdit.setText("Edit");
 
+        tblAuthor.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tblAuthors.setViewportView(tblAuthor);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -64,7 +90,7 @@ public class FrmMenuManagerAuthors extends javax.swing.JFrame {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(scrllListAuthors, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tblAuthors, javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(txtClose)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 315, Short.MAX_VALUE)
@@ -81,7 +107,7 @@ public class FrmMenuManagerAuthors extends javax.swing.JFrame {
                 .addGap(27, 27, 27)
                 .addComponent(txtNameOfList)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrllListAuthors, javax.swing.GroupLayout.PREFERRED_SIZE, 361, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tblAuthors, javax.swing.GroupLayout.PREFERRED_SIZE, 361, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtSearch)
@@ -141,7 +167,8 @@ public class FrmMenuManagerAuthors extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane scrllListAuthors;
+    private javax.swing.JTable tblAuthor;
+    private javax.swing.JScrollPane tblAuthors;
     private javax.swing.JButton txtAdd;
     private javax.swing.JButton txtClose;
     private javax.swing.JButton txtEdit;

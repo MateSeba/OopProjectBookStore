@@ -4,6 +4,8 @@
  */
 package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 
+import ec.edu.espe.projectBookstore.controller.CollectionTableUpdater;
+
 /**
  *
  * @author Michael
@@ -11,6 +13,7 @@ package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 public class FrmMenuManagerPublisher extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuManagerPublisher.class.getName());
+        private CollectionTableUpdater publisherUpdater;
 
     /**
      * Creates new form FrmAuthors
@@ -18,6 +21,11 @@ public class FrmMenuManagerPublisher extends javax.swing.JFrame {
     public FrmMenuManagerPublisher() {
         initComponents();
         scrllListPublisher.setOpaque(false);
+        publisherUpdater = new CollectionTableUpdater(
+        tblPublisher, "Publishers",
+        new String[] {"id", "name", "description"},   
+        new String[] {"ID", "Tittle", "Description"});
+        publisherUpdater.start();
         
     }
 
@@ -37,6 +45,7 @@ public class FrmMenuManagerPublisher extends javax.swing.JFrame {
         txtClose = new javax.swing.JButton();
         txtEdit = new javax.swing.JButton();
         scrllListPublisher = new javax.swing.JScrollPane();
+        tblPublisher = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,6 +60,19 @@ public class FrmMenuManagerPublisher extends javax.swing.JFrame {
         txtClose.addActionListener(this::txtCloseActionPerformed);
 
         txtEdit.setText("Edit");
+
+        tblPublisher.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        scrllListPublisher.setViewportView(tblPublisher);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -142,6 +164,7 @@ public class FrmMenuManagerPublisher extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane scrllListPublisher;
+    private javax.swing.JTable tblPublisher;
     private javax.swing.JButton txtAdd;
     private javax.swing.JButton txtClose;
     private javax.swing.JButton txtEdit;

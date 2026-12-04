@@ -16,7 +16,7 @@ public class MongoConnection {
     private static final MongoClient client = MongoClients.create(url);
     
     public static MongoDatabase getDataBase(){
-        return client.getDatabase("BrsinTraiinungBookStore");   
+        return client.getDatabase("BrainTrainingBookStore");   
             
         }    
 }

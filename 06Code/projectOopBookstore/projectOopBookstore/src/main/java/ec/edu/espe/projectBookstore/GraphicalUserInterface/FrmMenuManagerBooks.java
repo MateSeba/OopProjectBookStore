@@ -4,6 +4,8 @@
  */
 package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 
+import ec.edu.espe.projectBookstore.controller.CollectionTableUpdater;
+
 /**
  *
  * @author Michael
@@ -11,13 +13,25 @@ package ec.edu.espe.projectBookstore.GraphicalUserInterface;
 public class FrmMenuManagerBooks extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuManagerBooks.class.getName());
-
+    private CollectionTableUpdater booksUpdater;
     /**
      * Creates new form FrmAuthors
      */
     public FrmMenuManagerBooks() {
         initComponents();
         scrllListBooks.setOpaque(false);
+        booksUpdater = new CollectionTableUpdater(
+        tblBooks, "Books",
+        new String[] {"id", "title", "isbn", "price","stock","description"},   
+        new String[] {"ID", "Tittle", "ISBN", "Price","Stock","Description"});
+        booksUpdater.start();
+        tblBooks.getColumnModel().getColumn(0).setPreferredWidth(15);   
+        tblBooks.getColumnModel().getColumn(1).setPreferredWidth(200);  
+        tblBooks.getColumnModel().getColumn(2).setPreferredWidth(120);
+        tblBooks.getColumnModel().getColumn(3).setPreferredWidth(20);
+        tblBooks.getColumnModel().getColumn(4).setPreferredWidth(15);
+        tblBooks.getColumnModel().getColumn(5).setPreferredWidth(30);
+
         
     }
 
@@ -37,6 +51,7 @@ public class FrmMenuManagerBooks extends javax.swing.JFrame {
         txtClose = new javax.swing.JButton();
         txtEdit = new javax.swing.JButton();
         scrllListBooks = new javax.swing.JScrollPane();
+        tblBooks = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,6 +66,19 @@ public class FrmMenuManagerBooks extends javax.swing.JFrame {
         txtClose.addActionListener(this::txtCloseActionPerformed);
 
         txtEdit.setText("Edit");
+
+        tblBooks.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        scrllListBooks.setViewportView(tblBooks);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -142,6 +170,7 @@ public class FrmMenuManagerBooks extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane scrllListBooks;
+    private javax.swing.JTable tblBooks;
     private javax.swing.JButton txtAdd;
     private javax.swing.JButton txtClose;
     private javax.swing.JButton txtEdit;
