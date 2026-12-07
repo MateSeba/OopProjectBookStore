@@ -22,11 +22,18 @@ public class DeliveryAssignment {
     }
 
     public void assignDriver(DeliveryDriver newDriver) {
+        if (newDriver == null) {
+            throw new IllegalArgumentException("A delivery driver is required");
+        }
         this.driver = newDriver;
         this.status = "Assigned";
     }
 
     public void completeDelivery() {
+        // a delivery that is already "In Transit" was taken by a driver
+        if (driver == null && !"In Transit".equals(status)) {
+            throw new IllegalStateException("The delivery has no driver assigned");
+        }
         this.status = "Completed";
     }
 

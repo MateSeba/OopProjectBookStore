@@ -37,6 +37,9 @@ public class Order {
     }
 
     public void confirmOrder() {
+        if (details.isEmpty() && total <= 0) {
+            throw new IllegalStateException("An empty order cannot be confirmed");
+        }
         this.status = "Confirmed";
     }
     
@@ -50,6 +53,9 @@ public class Order {
     }
 
     public void cancelOrder() {
+        if ("Delivered".equals(status)) {
+            throw new IllegalStateException("A delivered order cannot be cancelled");
+        }
         this.status = "Cancelled";
     }
 
@@ -110,6 +116,9 @@ public class Order {
      * @param total the total to set
      */
     public void setTotal(float total) {
+        if (total < 0) {
+            throw new IllegalArgumentException("The total cannot be negative");
+        }
         this.total = total;
     }
 

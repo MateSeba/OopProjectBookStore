@@ -96,6 +96,9 @@ public class ShoppingCart{
     }
 
     public boolean removeBook(Book book) {
+        if (book == null) {
+            return false;
+        }
         for (OrderDetail item : items) {
             if (item.getBook().getId() == book.getId()) {
                 items.remove(item);

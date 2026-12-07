@@ -32,7 +32,7 @@ public class CustomerTest {
     @Before
     public void setUp() {
         address = new Address("Av. Amazonas", "Corea", "Norte", "Junto al parque");
-        customer = new Customer(1, "Ana Perez", "ana@mail.com", "0991234567", 25, "password123", address);
+        customer = new Customer(1, "Ana Perez", "ana@mail.com", "0991234567", java.time.LocalDate.of(2000, 1, 1), "password123", address);
         customers = new ArrayList<>();
     }
     
@@ -51,7 +51,7 @@ public class CustomerTest {
     public void testRegisterDuplicateEmail() {
         System.out.println("registerDuplicateEmail");
         customer.register(customers);
-        Customer other = new Customer(2, "Ana Lopez", "ANA@MAIL.COM", "0987654321", 30, "password456", address);
+        Customer other = new Customer(2, "Ana Lopez", "ANA@MAIL.COM", "0987654321", java.time.LocalDate.of(1995, 5, 5), "password456", address);
         assertFalse(other.register(customers));
         assertEquals(1, customers.size());
     }
@@ -78,9 +78,9 @@ public class CustomerTest {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testSetAgeInvalid() {
-        System.out.println("setAgeInvalid");
-        customer.setAge(15);
+    public void testSetBirthDateInvalid() {
+        System.out.println("setBirthDateInvalid");
+        customer.setBirthDate(java.time.LocalDate.now().minusYears(15));
     }
 
     @Test
@@ -97,9 +97,9 @@ public class CustomerTest {
     }
 
     @Test
-    public void testSetAge() {
-        System.out.println("setAge");
-        customer.setAge(30);
+    public void testSetBirthDate() {
+        System.out.println("setBirthDate");
+        customer.setBirthDate(java.time.LocalDate.now().minusYears(30));
         assertEquals(30, customer.getAge());
     }
  

@@ -32,6 +32,10 @@ public class Publisher {
         }
     }
 
+    public void removeBook(Book book) {
+        books.remove(book);
+    }
+
     public void addBook(Book book) {
         if (book != null && !books.contains(book)) {
             books.add(book);

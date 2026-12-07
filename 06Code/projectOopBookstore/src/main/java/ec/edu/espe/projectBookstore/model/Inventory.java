@@ -54,6 +54,9 @@ public class Inventory {
      * @param reorderLevel the reorderLevel to set
      */
     public void setReorderLevel(int reorderLevel) {
+        if (reorderLevel < 0) {
+            throw new IllegalArgumentException("The reorder level cannot be negative");
+        }
         this.reorderLevel = reorderLevel;
     }
 

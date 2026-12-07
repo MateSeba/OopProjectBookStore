@@ -35,7 +35,7 @@ public class ReviewTest {
     @Before
     public void setUp() {
         Address address = new Address("Av. Amazonas", "Corea", "Norte", "Junto al parque");
-        customer = new Customer(1, "Ana Perez", "ana@mail.com", "0991234567", 25, "password123", address);
+        customer = new Customer(1, "Ana Perez", "ana@mail.com", "0991234567", java.time.LocalDate.of(2000, 1, 1), "password123", address);
         book = new Book(1, "Don Quijote de la Mancha", "978-0000000001", 22.99f, 10,"Classic novel", null, null, null);
         review = new Review(1, 5, "Excelente libro", null, book, customer);
         reviews = new ArrayList<>();

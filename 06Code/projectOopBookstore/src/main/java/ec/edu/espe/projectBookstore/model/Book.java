@@ -22,7 +22,7 @@ public class Book {
         this.title = title;
         this.isbn = isbn;
         this.price = price;
-        this.stock = stock;
+        setStock(stock);
         this.description = description;
         this.author = author;
         this.publisher = publisher;
@@ -48,9 +48,10 @@ public class Book {
     }
 
     public void updateStock(int quantity) {
-        if (getStock() + quantity >= 0) {
-            setStock(getStock() + quantity);
+        if (getStock() + quantity < 0) {
+            throw new IllegalArgumentException("Not enough stock for: " + getTitle());
         }
+        setStock(getStock() + quantity);
     }
 
     /**
@@ -106,9 +107,10 @@ public class Book {
      * @param price the price to set
      */
     public void setPrice(float price) {
-        if (price >= 0) {
-            this.price = price;
+        if (price < 0) {
+            throw new IllegalArgumentException("The price cannot be negative");
         }
+        this.price = price;
     }
 
     /**
@@ -153,7 +155,9 @@ public class Book {
      * @param author the author to set
      */
     public void setAuthor(Author author) {
+        if (this.author != null) this.author.removeBook(this);
         this.author = author;
+        if (author != null) author.addBook(this);
     }
 
     /**
@@ -167,7 +171,9 @@ public class Book {
      * @param publisher the publisher to set
      */
     public void setPublisher(Publisher publisher) {
+        if (this.publisher != null) this.publisher.removeBook(this);
         this.publisher = publisher;
+        if (publisher != null) publisher.addBook(this);
     }
 
     /**
@@ -181,7 +187,9 @@ public class Book {
      * @param category the category to set
      */
     public void setCategory(Category category) {
+        if (this.category != null) this.category.removeBook(this);
         this.category = category;
+        if (category != null) category.addBooks(this);
     }
 
     @Override

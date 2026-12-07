@@ -1,5 +1,7 @@
 package ec.edu.espe.projectBookstore.model;
 
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.List;
 
 /**
@@ -11,18 +13,23 @@ public class Customer {
     private String name;
     private String email;
     private String phone;
-    private int age;
+    private LocalDate birthDate;
     private String password;
     private Address address;
 
-    public Customer(int id, String name, String email, String phone, int age, String password, Address address) {
+    public Customer(int id, String name, String email, String phone, LocalDate birthDate, String password, Address address) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.phone = phone;
         // The setters are used so the validations also apply when the object is created
-        setAge(age);
-        setPassword(password);
+        setBirthDate(birthDate);
+        // Blank = "keep the stored password" (used when a customer is edited without a new password)
+        if (password != null && password.isEmpty()) {
+            this.password = password;
+        } else {
+            setPassword(password);
+        }
         setAddress(address);
     }
     
@@ -66,6 +73,10 @@ public class Customer {
      * @param email the email to set
      */
     public void setEmail(String email) {
+        if (email == null || !java.util.regex.Pattern
+                .matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$", email)) {
+            throw new IllegalArgumentException("Invalid email format");
+        }
         this.email = email;
     }
 
@@ -84,20 +95,29 @@ public class Customer {
     }
 
     /**
-     * @return the age
+     * @return the birth date
      */
-    public int getAge() {
-        return age;
+    public LocalDate getBirthDate() {
+        return birthDate;
     }
 
     /**
-     * @param age the age to set
+     * @param birthDate the birth date to set (the customer must be between 18 and 100 years old)
      */
-    public void setAge(int age) {
-        if (age < 18 || age > 100) {
-            throw new IllegalArgumentException("Invalid age for a customer");
+    public void setBirthDate(LocalDate birthDate) {
+        if (birthDate == null || birthDate.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no es válida.");
         }
-        this.age = age;
+        int years = Period.between(birthDate, LocalDate.now()).getYears();
+        if (years < 18 || years > 100) {
+            throw new IllegalArgumentException("El cliente debe tener entre 18 y 100 años.");
+        }
+        this.birthDate = birthDate;
+    }
+
+    /** The age is calculated from the birth date, so it is never stored. */
+    public int getAge() {
+        return birthDate == null ? 0 : Period.between(birthDate, LocalDate.now()).getYears();
     }
 
     /**
@@ -137,7 +157,7 @@ public class Customer {
     @Override
     public String toString() {
         return "Customer{id=" + id + ", name=" + name + ", email=" + email
-                + ", phone=" + phone + ", age=" + age + ", address=" + address + "}";
+                + ", phone=" + phone + ", birthDate=" + birthDate + ", address=" + address + "}";
     }
     
     public boolean register(List<Customer> customers) {

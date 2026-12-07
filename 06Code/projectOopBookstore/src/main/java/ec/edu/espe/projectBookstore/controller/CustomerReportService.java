@@ -2,10 +2,6 @@ package ec.edu.espe.projectBookstore.controller;
 
 import ec.edu.espe.projectBookstore.model.Address;
 import ec.edu.espe.projectBookstore.model.Customer;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -16,10 +12,7 @@ import java.util.TreeMap;
  *
  * @author Mateo Dominguez, Brain Training, @ESPE
  */
-public class CustomerReportService {
-
-    /** A report is a table: column names + rows. */
-    public record Report(String title, String[] columns, List<Object[]> rows) { }
+public class CustomerReportService implements ReportProvider {
 
     public static final String SUMMARY = "Resumen general";
     public static final String BY_SECTOR = "Clientes por sector";
@@ -33,7 +26,12 @@ public class CustomerReportService {
 
     private final CustomerService customerService = new CustomerService();
 
-    /** Loads the customers from the database and builds the chosen report. */
+    @Override
+    public String[] reportNames() {
+        return REPORT_NAMES.clone();
+    }
+    
+    @Override
     public Report generate(String reportName) {
         return build(reportName, customerService.findAll());
     }
@@ -134,16 +132,6 @@ public class CustomerReportService {
         return new Report(FULL_LIST, new String[]{"ID", "Nombre", "Correo", "Teléfono", "Edad", "Dirección"}, rows);
     }
 
-    /** Exports a report to CSV (UTF-8 with BOM so Excel shows the accents). */
-    public void exportCsv(Report report, Path file) throws IOException {
-        StringBuilder sb = new StringBuilder("\uFEFF");
-        sb.append(csvRow(report.columns())).append("\r\n");
-        for (Object[] row : report.rows()) {
-            sb.append(csvRow(row)).append("\r\n");
-        }
-        Files.write(file, sb.toString().getBytes(StandardCharsets.UTF_8));
-    }
-
     private Map<String, Integer> countBySector(List<Customer> customers) {
         Map<String, Integer> counts = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         for (Customer c : customers) {
@@ -173,17 +161,5 @@ public class CustomerReportService {
 
     private boolean isBlank(String text) {
         return text == null || text.isBlank();
-    }
-
-    private String csvRow(Object[] values) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < values.length; i++) {
-            if (i > 0) {
-                sb.append(',');
-            }
-            String text = values[i] == null ? "" : String.valueOf(values[i]);
-            sb.append('"').append(text.replace("\"", "\"\"")).append('"');
-        }
-        return sb.toString();
     }
 }

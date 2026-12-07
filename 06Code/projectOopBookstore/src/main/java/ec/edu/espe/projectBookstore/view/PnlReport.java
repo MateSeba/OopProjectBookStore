@@ -1,0 +1,349 @@
+package ec.edu.espe.projectBookstore.view;
+
+import ec.edu.espe.projectBookstore.controller.CsvTableWriter;
+import ec.edu.espe.projectBookstore.controller.PdfTableWriter;
+import ec.edu.espe.projectBookstore.controller.Report;
+import ec.edu.espe.projectBookstore.controller.ReportProvider;
+import java.awt.print.PrinterException;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.text.MessageFormat;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.DefaultTableModel;
+import java.awt.Desktop;
+
+/**
+ *
+ * @author Mateo Dominguez, Brain Training, @ESPE
+ */
+public class PnlReport extends javax.swing.JPanel {
+
+    private final ReportProvider provider;
+    private Report currentReport;
+    private final DefaultTableModel tableModel = new DefaultTableModel() {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+ 
+    public PnlReport(ReportProvider provider) {
+        initComponents();
+        this.provider = provider;
+        tblReport.setModel(tableModel);
+        cmbReport.setModel(new DefaultComboBoxModel<>(provider.reportNames()));
+        generate();
+    }
+ 
+    private void generate() {
+        try {
+            show(provider.generate((String) cmbReport.getSelectedItem()));
+        } catch (Exception e) {
+            clear();
+            showError("No se pudo generar el reporte. Revisa la conexión.");
+        }
+    }
+ 
+    private void show(Report report) {
+        currentReport = report;
+        tableModel.setDataVector(report.rows().toArray(Object[][]::new), report.columns());
+        lblInfo.setText(report.rows().size() + " fila(s)");
+        setActionsEnabled(true);
+    }
+ 
+    private void clear() {
+        currentReport = null;
+        tableModel.setRowCount(0);
+        lblInfo.setText(" ");
+        setActionsEnabled(false);
+    }
+ 
+    private void setActionsEnabled(boolean enabled) {
+        btnCsv.setEnabled(enabled);
+        btnPdf.setEnabled(enabled);
+        btnPrint.setEnabled(enabled);
+    }
+ 
+    private void exportCsv() {
+        export("csv", "Archivo CSV (*.csv)", CsvTableWriter::write);
+    }
+ 
+    private void exportPdf() {
+        export("pdf", "Archivo PDF (*.pdf)", PdfTableWriter::write);
+    }
+    
+    private void open(File file) {
+        try {
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.OPEN)) {
+                Desktop.getDesktop().open(file);
+                return;
+            }
+        } catch (IOException e) {
+        }
+        showInfo("Archivo guardado en:\n" + file.getAbsolutePath());
+    }
+ 
+    private void export(String extension, String description, ReportWriter writer) {
+        File file = chooseFile(extension, description);
+        if (file == null) {
+            return;
+        }
+        try {
+            writer.write(currentReport, file.toPath());
+            open(file);
+        } catch (IOException e) {
+            showError("No se pudo guardar el archivo.");
+        }
+    }
+    
+
+    private void print() {
+        if (currentReport == null) {
+            return;
+        }
+        try {
+            tblReport.print(JTable.PrintMode.FIT_WIDTH,
+                    new MessageFormat(currentReport.title()),
+                    new MessageFormat("Página {0}"));
+        } catch (PrinterException e) {
+            showError("No se pudo imprimir el reporte.");
+        }
+    }
+ 
+    private File chooseFile(String extension, String description) {
+        if (currentReport == null) {
+            return null;
+        }
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter(description, extension));
+        chooser.setSelectedFile(new File(currentReport.title().toLowerCase().replace(' ', '_') + "." + extension));
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return null;
+        }
+        File file = chooser.getSelectedFile();
+        if (!file.getName().toLowerCase().endsWith("." + extension)) {
+            file = new File(file.getParentFile(), file.getName() + "." + extension);
+        }
+        return file;
+    }
+ 
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "Reportes", JOptionPane.ERROR_MESSAGE);
+    }
+ 
+    private void showInfo(String message) {
+        JOptionPane.showMessageDialog(this, message, "Reportes", JOptionPane.INFORMATION_MESSAGE);
+    }
+ 
+    @FunctionalInterface
+    private interface ReportWriter {
+        void write(Report report, Path file) throws IOException;
+    }
+ 
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        cmbReport = new javax.swing.JComboBox<>();
+        btnGenerate = new javax.swing.JButton();
+        scrReport = new javax.swing.JScrollPane();
+        tblReport = new javax.swing.JTable();
+        lblInfo = new javax.swing.JLabel();
+        btnPdf = new javax.swing.JButton();
+        btnCsv = new javax.swing.JButton();
+        btnPrint = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(204, 204, 204));
+
+        jPanel1.setBackground(new java.awt.Color(0, 0, 102));
+
+        jLabel1.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Reporte: ");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        cmbReport.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbReport.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbReportActionPerformed(evt);
+            }
+        });
+
+        btnGenerate.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
+        btnGenerate.setForeground(new java.awt.Color(255, 255, 255));
+        btnGenerate.setText("Generar");
+        btnGenerate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGenerateActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(70, 70, 70)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbReport, javax.swing.GroupLayout.PREFERRED_SIZE, 486, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnGenerate)
+                .addGap(51, 51, 51))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(cmbReport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGenerate))
+                .addGap(18, 18, 18)
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        tblReport.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        scrReport.setViewportView(tblReport);
+
+        lblInfo.setFont(new java.awt.Font("Serif", 0, 18)); // NOI18N
+        lblInfo.setForeground(new java.awt.Color(0, 0, 0));
+        lblInfo.setText("Info");
+
+        btnPdf.setBackground(new java.awt.Color(0, 0, 102));
+        btnPdf.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
+        btnPdf.setForeground(new java.awt.Color(255, 255, 255));
+        btnPdf.setText("PDF");
+        btnPdf.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPdfActionPerformed(evt);
+            }
+        });
+
+        btnCsv.setBackground(new java.awt.Color(0, 0, 102));
+        btnCsv.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
+        btnCsv.setForeground(new java.awt.Color(255, 255, 255));
+        btnCsv.setText("CSV");
+        btnCsv.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCsvActionPerformed(evt);
+            }
+        });
+
+        btnPrint.setBackground(new java.awt.Color(0, 0, 102));
+        btnPrint.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
+        btnPrint.setForeground(new java.awt.Color(255, 255, 255));
+        btnPrint.setText("Imprimir");
+        btnPrint.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrintActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addComponent(lblInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 483, Short.MAX_VALUE)
+                        .addComponent(btnCsv, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36)
+                        .addComponent(btnPdf, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(28, 28, 28)
+                        .addComponent(btnPrint, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(scrReport, javax.swing.GroupLayout.PREFERRED_SIZE, 985, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrReport, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnPdf, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnPrint, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnCsv, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 6, Short.MAX_VALUE))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateActionPerformed
+        generate();
+    }//GEN-LAST:event_btnGenerateActionPerformed
+
+    private void btnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintActionPerformed
+        print();
+    }//GEN-LAST:event_btnPrintActionPerformed
+
+    private void cmbReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbReportActionPerformed
+        generate();
+    }//GEN-LAST:event_cmbReportActionPerformed
+
+    private void btnCsvActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCsvActionPerformed
+        exportCsv();
+    }//GEN-LAST:event_btnCsvActionPerformed
+
+    private void btnPdfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPdfActionPerformed
+        exportPdf();
+    }//GEN-LAST:event_btnPdfActionPerformed
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCsv;
+    private javax.swing.JButton btnGenerate;
+    private javax.swing.JButton btnPdf;
+    private javax.swing.JButton btnPrint;
+    private javax.swing.JComboBox<String> cmbReport;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JLabel lblInfo;
+    private javax.swing.JScrollPane scrReport;
+    private javax.swing.JTable tblReport;
+    // End of variables declaration//GEN-END:variables
+}

@@ -13,7 +13,7 @@
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec.mainClass>ec.edu.espe.projectBookstore.GraphicalUserInterface.MainTest</exec.mainClass>
+        <exec.mainClass>ec.edu.espe.projectBookstore.view.MainTest</exec.mainClass>
     </properties>
 
     <!-- Repositorio local del proyecto: solo para AbsoluteLayout.jar (no está en Maven Central) -->
@@ -26,13 +26,19 @@
             </releases>
         </repository>
     </repositories>
-
+    
     <dependencies>
         <!-- MongoDB (mongosh / Atlas): driver Java sync; trae bson y driver-core -->
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
             <version>5.2.1</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.github.lgooddatepicker</groupId>
+            <artifactId>LGoodDatePicker</artifactId>
+            <version>11.2.1</version>
         </dependency>
 
         <!-- Layout de NetBeans (org.netbeans.lib.awtextra) usado por los formularios Swing -->

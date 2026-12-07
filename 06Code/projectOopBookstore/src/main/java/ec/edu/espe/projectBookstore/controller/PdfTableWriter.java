@@ -1,6 +1,5 @@
 package ec.edu.espe.projectBookstore.controller;
 
-import ec.edu.espe.projectBookstore.controller.CustomerReportService.Report;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -81,8 +80,7 @@ public final class PdfTableWriter {
                 .append(f(x)).append(' ').append(f(y)).append(" Td (")
                 .append(escape(value)).append(") Tj ET\n");
     }
-
-    /** Cuts the text (adding "...") so it fits in the given width. */
+    
     private static String fit(String value, float width) {
         int max = Math.max(1, (int) (width / (FONT * 0.55f)));
         if (value.length() <= max) {

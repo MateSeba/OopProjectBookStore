@@ -30,7 +30,7 @@ public class NotificationTest {
     @Before
     public void setUp() {
         Address address = new Address("Av. Amazonas", "Corea", "Norte", "Junto al parque");
-        customer = new Customer(1, "Ana Perez", "ana@mail.com", "0991234567", 25, "password123", address);
+        customer = new Customer(1, "Ana Perez", "ana@mail.com", "0991234567", java.time.LocalDate.of(2000, 1, 1), "password123", address);
         notification = new Notification(1, customer, "Your order was shipped", null, true);
     }
     

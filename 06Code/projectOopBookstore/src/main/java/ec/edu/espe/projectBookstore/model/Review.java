@@ -50,6 +50,9 @@ public class Review {
      * @param score the score to set
      */
     public void setScore(int score) {
+        if (score < 1 || score > 5) {
+            throw new IllegalArgumentException("The score must be between 1 and 5");
+        }
         this.score = score;
     }
 
@@ -118,6 +121,9 @@ public class Review {
         }
         if (book == null || customer == null) {
             throw new IllegalArgumentException("The review needs a book and a customer");
+        }
+        if (reviews.contains(this)) {
+            return;   // the same review is never posted twice
         }
         this.date = new Date();
         reviews.add(this);

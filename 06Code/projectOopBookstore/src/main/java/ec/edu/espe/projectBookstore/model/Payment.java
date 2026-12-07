@@ -24,6 +24,9 @@ public class Payment {
     }
 
     public void processPayment() {
+        if (!validatePayment()) {
+            throw new IllegalStateException("The payment is not valid");
+        }
         this.status = "Processed";
         System.out.println("Processing payment for amount: " + amount);
     }
@@ -65,6 +68,9 @@ public class Payment {
      * @param amount the amount to set
      */
     public void setAmount(float amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("The amount cannot be negative");
+        }
         this.amount = amount;
     }
 
