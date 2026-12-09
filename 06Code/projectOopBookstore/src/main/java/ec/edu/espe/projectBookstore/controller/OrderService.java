@@ -4,7 +4,11 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Sorts;
 import com.mongodb.client.model.Updates;
+import ec.edu.espe.projectBookstore.model.Address;
 import ec.edu.espe.projectBookstore.model.Book;
+import ec.edu.espe.projectBookstore.model.Customer;
+import ec.edu.espe.projectBookstore.model.OrderDetail;
+import ec.edu.espe.projectBookstore.model.ShoppingCart;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -17,7 +21,9 @@ import org.bson.Document;
  * @author Mateo Dominguez, Brain Training, @ESPE
  */
 public class OrderService {
-
+        public static final List<String> PAYMENT_METHODS = List.of("Efectivo", "Tarjeta", "Transferencia");
+    private final PricingService pricing = new PricingService();
+    private final CustomerService customerService = new CustomerService();  
     private static final String COLLECTION = "Orders";
     public static final List<String> STATUSES =
             List.of("Confirmado", "Asignado", "Entregado", "Cancelado");
@@ -99,7 +105,103 @@ public class OrderService {
         Book book = bookService.findById(bookId);
         return book == null ? "Libro #" + bookId : book.getTitle();
     }
+    
+        public int placeOrder(ShoppingCart cart, String paymentMethod) {
+        if (UserLogin.getIdUser() == null) {
+            throw new IllegalStateException("Inicia sesión para comprar.");
+        }
+        if (cart.getItems().isEmpty()) {
+            throw new IllegalArgumentException("La orden está vacía.");
+        }
+        if (!PAYMENT_METHODS.contains(paymentMethod)) {
+            throw new IllegalArgumentException("Elige un método de pago.");
+        }
+        Customer customer = customerService.findLoggedCustomer();
+        if (customer == null) {
+            throw new IllegalStateException("El cliente no existe.");
+        }
+        PricingService.PriceBreakdown price = pricing.calculate(cart.getItems());
 
+        List<OrderDetail> reserved = new ArrayList<>();
+        for (OrderDetail item : cart.getItems()) {
+            try {
+                bookService.changeStock(item.getBook().getId(), -item.getQuantity());
+            } catch (IllegalArgumentException e) {
+                restoreStock(reserved);
+                throw new IllegalArgumentException(
+                    "No hay stock suficiente de: " + item.getBook().getTitle());
+                }
+        reserved.add(item);
+    }
+
+    try {
+        MongoCollection<Document> orders = collection();
+        int id = nextId(orders);
+
+        List<Document> details = new ArrayList<>();
+        int detailId = 1;
+        for (OrderDetail item : cart.getItems()) {
+            details.add(new Document("id", detailId++)
+                    .append("bookId", item.getBook().getId())
+                    .append("quantity", item.getQuantity())
+                    .append("unitPrice", Double.valueOf(Float.toString(item.getUnitPrice()))));
+        }
+        Address a = customer.getAddress();
+        orders.insertOne(new Document("id", id)
+                .append("date", new Date())
+                .append("subtotal", price.subtotal().doubleValue())
+                .append("discount", price.discount().doubleValue())
+                .append("iva", price.iva().doubleValue())
+                .append("shipping", price.shipping().doubleValue())
+                .append("total", price.total().doubleValue())
+                .append("status", STATUSES.get(0))
+                .append("paymentMethod", paymentMethod)
+                .append("customerId", customer.getId())
+                .append("shippingAddress", new Document("mainStreet", a.getMainStreet())
+                        .append("secondaryStreet", a.getSecondaryStreet())
+                        .append("sector", a.getSector())
+                        .append("reference", a.getReference()))
+                .append("details", details));
+         try {
+            registerPayment(id, price.total().doubleValue(), paymentMethod);
+        } catch (RuntimeException e) {
+            orders.deleteOne(Filters.eq("id", id));
+            throw e;
+        }
+        return id;
+    } catch (RuntimeException e) {
+        restoreStock(reserved);
+        throw e;
+    }
+}
+
+private void restoreStock(List<OrderDetail> reserved) {
+    for (OrderDetail item : reserved) {
+        BookService bookService = new BookService(); 
+        bookService.changeStock(item.getBook().getId(), item.getQuantity());
+    }
+}
+
+private int nextId(MongoCollection<Document> orders) {
+    Document last = orders.find().sort(Sorts.descending("id")).first();
+    return last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
+}
+
+private void registerPayment(int orderId, double amount, String method) {
+    MongoCollection<Document> payments =
+            MongoConnection.getDataBase().getCollection("Payments");
+
+    Document last = payments.find().sort(Sorts.descending("id")).first();
+    int id = last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
+
+    payments.insertOne(new Document("id", id)
+            .append("orderId", orderId)
+            .append("amount", amount)
+            .append("date", new Date())
+            .append("paymentMethod", method)
+            .append("status", "Efectivo".equals(method) ? "Pending" : "Completed")
+            .append("referenceNumber", "REF-" + id));
+}
     private MongoCollection<Document> collection() {
         return MongoConnection.getDataBase().getCollection(COLLECTION);
     }

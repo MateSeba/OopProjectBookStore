@@ -4,6 +4,7 @@
  */
 package ec.edu.espe.projectBookstore.view;
 
+import ec.edu.espe.projectBookstore.controller.CartSession;
 import ec.edu.espe.projectBookstore.controller.UserLogin;
 /**
  *
@@ -72,6 +73,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
         jMenu1.add(jMenuItem1);
 
         jMenuItem2.setText("Shopcart");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
         jMenu1.add(jMenuItem2);
 
         jMenuBar1.add(jMenu1);
@@ -107,6 +109,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
         this.dispose();
         UserLogin.LogOut();
+        CartSession.clear();
         FrmLogIn frmLogin = new FrmLogIn();
         frmLogin.setVisible(true);
     }//GEN-LAST:event_jMenuItem4ActionPerformed
@@ -119,6 +122,11 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     private void menuOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuOrderActionPerformed
         new FrmViewOrders().setVisible(true);
     }//GEN-LAST:event_menuOrderActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+    FrmShopCart frmShopCart = new FrmShopCart();
+    frmShopCart.setVisible(true);
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
 
     /**
      * @param args the command line arguments
