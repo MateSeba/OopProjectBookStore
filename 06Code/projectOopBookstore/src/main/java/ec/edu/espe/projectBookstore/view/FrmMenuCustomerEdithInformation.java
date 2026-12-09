@@ -237,8 +237,8 @@ public class FrmMenuCustomerEdithInformation extends javax.swing.JFrame {
 
         jPanel3.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 450, 40));
 
-        chkShowPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_oculta_30x30.png"))); // NOI18N
-        chkShowPassword.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_visible_30x30.png"))); // NOI18N
+        chkShowPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Password_Hidden_30x30.png"))); // NOI18N
+        chkShowPassword.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Password_Visible_30x30.png"))); // NOI18N
         chkShowPassword.addActionListener(this::chkShowPasswordActionPerformed);
         jPanel3.add(chkShowPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 141, 40, 20));
 
