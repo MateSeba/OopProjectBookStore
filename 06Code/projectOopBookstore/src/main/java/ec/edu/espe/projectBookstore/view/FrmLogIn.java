@@ -165,8 +165,8 @@ public class FrmLogIn extends javax.swing.JFrame {
         btnExit.setText("Salir");
         btnExit.addActionListener(this::btnExitActionPerformed);
 
-        chkShowPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_oculta_37x37.png"))); // NOI18N
-        chkShowPassword.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_visible_37x37.png"))); // NOI18N
+        chkShowPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Password_Hidden_37x37.png"))); // NOI18N
+        chkShowPassword.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Password_Hidden_37x37.png"))); // NOI18N
         chkShowPassword.addActionListener(this::chkShowPasswordActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);

@@ -359,10 +359,10 @@
         <Component class="javax.swing.JCheckBox" name="chkShowPassword">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_oculta_30x30.png"/>
+              <Image iconType="3" name="/ec/edu/espe/projectBookstore/view/IconsAndImages/Password_Hidden_30x30.png"/>
             </Property>
             <Property name="selectedIcon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_visible_30x30.png"/>
+              <Image iconType="3" name="/ec/edu/espe/projectBookstore/view/IconsAndImages/Password_Visible_30x30.png"/>
             </Property>
           </Properties>
           <Events>
