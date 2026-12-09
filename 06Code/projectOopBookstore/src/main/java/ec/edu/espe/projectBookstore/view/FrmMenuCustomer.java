@@ -38,7 +38,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
+        menuOrder = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -65,7 +65,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
         jMenuBar1.add(itmLogOut);
 
-        jMenu1.setText("Buy Books");
+        jMenu1.setText("Comprar libros");
 
         jMenuItem1.setText("Add Books to shopcart");
         jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
@@ -76,10 +76,11 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenu1);
 
-        jMenu2.setText("Order");
+        jMenu2.setText("Orden");
 
-        jMenuItem3.setText("View Status to Deliver");
-        jMenu2.add(jMenuItem3);
+        menuOrder.setText("Ver la Orden");
+        menuOrder.addActionListener(this::menuOrderActionPerformed);
+        jMenu2.add(menuOrder);
 
         jMenuBar1.add(jMenu2);
 
@@ -115,6 +116,10 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
         frmAddBooksCartShop.setVisible(true);
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
+    private void menuOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuOrderActionPerformed
+        new FrmViewOrders().setVisible(true);
+    }//GEN-LAST:event_menuOrderActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -148,8 +153,8 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JMenuItem menuOrder;
     // End of variables declaration//GEN-END:variables
 }
