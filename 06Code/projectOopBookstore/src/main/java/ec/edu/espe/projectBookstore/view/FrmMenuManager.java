@@ -1,14 +1,5 @@
 package ec.edu.espe.projectBookstore.view;
 
-import ec.edu.espe.projectBookstore.view.FrmMenuManagerAuthor;
-import ec.edu.espe.projectBookstore.view.FrmMenuManagerBook;
-import ec.edu.espe.projectBookstore.view.FrmMenuManagerCategory;
-import ec.edu.espe.projectBookstore.view.FrmMenuManagerCustomer;
-import ec.edu.espe.projectBookstore.view.FrmMenuManagerPublisher;
-import ec.edu.espe.projectBookstore.view.FrmOrderPricing;
-import ec.edu.espe.projectBookstore.view.FrmReports;
-import ec.edu.espe.projectBookstore.view.PanelImage;
-
 /**
  *
  * @author Michael
@@ -22,17 +13,8 @@ public class FrmMenuManager extends javax.swing.JFrame {
      */
     public FrmMenuManager() {
         initComponents();
-        addSalesMenu(); 
     }
     
-    private void addSalesMenu() {
-        javax.swing.JMenu menuSales = new javax.swing.JMenu("Ventas");
-        javax.swing.JMenuItem itmPricing = new javax.swing.JMenuItem("Calcular precio de pedido");
-        itmPricing.addActionListener(e -> new FrmOrderPricing().setVisible(true));
-        menuSales.add(itmPricing);
-        jMenuBar1.add(menuSales);
-    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -42,6 +24,9 @@ public class FrmMenuManager extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jMenuBar2 = new javax.swing.JMenuBar();
+        jMenu3 = new javax.swing.JMenu();
+        jMenu4 = new javax.swing.JMenu();
         jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_AdminBackground.png");
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
@@ -54,6 +39,14 @@ public class FrmMenuManager extends javax.swing.JFrame {
         actionEditCustomers = new javax.swing.JCheckBoxMenuItem();
         menuReportes = new javax.swing.JMenu();
         itmReports = new javax.swing.JCheckBoxMenuItem();
+        menuSales = new javax.swing.JMenu();
+        menuManageOrders = new javax.swing.JCheckBoxMenuItem();
+
+        jMenu3.setText("File");
+        jMenuBar2.add(jMenu3);
+
+        jMenu4.setText("Edit");
+        jMenuBar2.add(jMenu4);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -110,6 +103,15 @@ public class FrmMenuManager extends javax.swing.JFrame {
 
         jMenuBar1.add(menuReportes);
 
+        menuSales.setText("Ventas");
+
+        menuManageOrders.setSelected(true);
+        menuManageOrders.setText("Gestionar Pedidos");
+        menuManageOrders.addActionListener(this::menuManageOrdersActionPerformed);
+        menuSales.add(menuManageOrders);
+
+        jMenuBar1.add(menuSales);
+
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -152,6 +154,10 @@ public class FrmMenuManager extends javax.swing.JFrame {
         new FrmReports().setVisible(true);
     }//GEN-LAST:event_itmReportsActionPerformed
 
+    private void menuManageOrdersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuManageOrdersActionPerformed
+        new FrmManageOrders().setVisible(true);
+    }//GEN-LAST:event_menuManageOrdersActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -186,9 +192,14 @@ public class FrmMenuManager extends javax.swing.JFrame {
     private javax.swing.JCheckBoxMenuItem itmReports;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuBar jMenuBar2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JMenu menuCustomer;
+    private javax.swing.JCheckBoxMenuItem menuManageOrders;
     private javax.swing.JMenu menuReportes;
+    private javax.swing.JMenu menuSales;
     // End of variables declaration//GEN-END:variables
 }
