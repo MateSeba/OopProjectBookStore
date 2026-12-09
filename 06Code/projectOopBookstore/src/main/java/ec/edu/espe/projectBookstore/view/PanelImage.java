@@ -24,7 +24,7 @@ public class PanelImage extends JPanel {
         if (url != null) {
             this.background = new ImageIcon(url).getImage();
         } else {
-            System.err.println("No se encontró la imagen: " + route);
+            System.err.println("Not found image: " + route);
             this.background = null;
         }
         repaint();

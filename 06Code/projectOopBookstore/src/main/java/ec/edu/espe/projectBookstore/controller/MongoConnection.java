@@ -12,12 +12,11 @@ import com.mongodb.client.MongoDatabase;
  * @author Michael
  */
 public class MongoConnection {
-        private static final String url = "mongodb+srv://ADMINDB:ADMINdb123@cluster0.blhmfm6.mongodb.net/";
+    private static final String url = "mongodb+srv://ADMINDB:ADMINdb123@cluster0.blhmfm6.mongodb.net/";
     private static final MongoClient client = MongoClients.create(url);
     
     public static MongoDatabase getDataBase(){
         return client.getDatabase("BrainTrainingBookStore");   
-            
         }    
 }
 

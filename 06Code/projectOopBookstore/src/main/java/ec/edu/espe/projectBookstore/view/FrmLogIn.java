@@ -5,6 +5,7 @@
 package ec.edu.espe.projectBookstore.view;
 
 import ec.edu.espe.projectBookstore.controller.LoginService;
+import ec.edu.espe.projectBookstore.controller.UserLogin;
 import javax.swing.JOptionPane;
 
 /**
@@ -22,7 +23,13 @@ public class FrmLogIn extends javax.swing.JFrame {
             switch (loginService.authenticate(txtUserName.getText().trim(),
                     new String(pwdPassword.getPassword()))) {
                 case ADMIN -> openWindow(new FrmMenuManager());
-                case CUSTOMER -> openWindow(new FrmMenuCustomer());
+                case CUSTOMER -> {
+                    JOptionPane.showMessageDialog(this,
+                "Bienvenido, " + UserLogin.getNameUser() + ".",
+                "Inicio de sesión correcto",
+                JOptionPane.INFORMATION_MESSAGE);
+                    openWindow(new FrmMenuCustomer());
+                    }
                 default -> showError("Usuario o contraseña incorrectos.");
             }
         } catch (Exception e) {
@@ -44,6 +51,14 @@ public class FrmLogIn extends javax.swing.JFrame {
      */
     public FrmLogIn() {
         initComponents();
+        getRootPane().setDefaultButton(null);
+        txtUserName.addActionListener(e -> {
+            pwdPassword.requestFocusInWindow();
+        });
+        pwdPassword.addActionListener(e -> {
+            btnLogIn.doClick();
+        });
+        chkShowPassword.setOpaque(false);
     }
 
     /**
@@ -68,6 +83,7 @@ public class FrmLogIn extends javax.swing.JFrame {
         pwdPassword = new javax.swing.JPasswordField();
         btnLogIn = new javax.swing.JButton();
         btnExit = new javax.swing.JButton();
+        chkShowPassword = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -132,18 +148,26 @@ public class FrmLogIn extends javax.swing.JFrame {
         txtUserName.setToolTipText("Enter your user name");
         txtUserName.setBorder(null);
 
-        pwdPassword.setFont(new java.awt.Font("Serif", 0, 13)); // NOI18N
+        pwdPassword.setFont(new java.awt.Font("Serif", 0, 18)); // NOI18N
         pwdPassword.setForeground(new java.awt.Color(153, 153, 153));
         pwdPassword.setBorder(null);
         pwdPassword.addActionListener(this::pwdPasswordActionPerformed);
 
+        btnLogIn.setBackground(new java.awt.Color(44, 42, 80));
         btnLogIn.setFont(new java.awt.Font("Serif", 1, 14)); // NOI18N
+        btnLogIn.setForeground(new java.awt.Color(237, 230, 211));
         btnLogIn.setText("Ingresar");
         btnLogIn.addActionListener(this::btnLogInActionPerformed);
 
+        btnExit.setBackground(new java.awt.Color(44, 42, 80));
         btnExit.setFont(new java.awt.Font("Serif", 1, 14)); // NOI18N
+        btnExit.setForeground(new java.awt.Color(237, 230, 211));
         btnExit.setText("Salir");
         btnExit.addActionListener(this::btnExitActionPerformed);
+
+        chkShowPassword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_oculta_37x37.png"))); // NOI18N
+        chkShowPassword.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/icono_contrasena_visible_37x37.png"))); // NOI18N
+        chkShowPassword.addActionListener(this::chkShowPasswordActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -156,16 +180,21 @@ public class FrmLogIn extends javax.swing.JFrame {
                 .addGap(40, 40, 40)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 334, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addGap(16, 16, 16)
-                            .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 334, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(pwdPassword)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(204, 204, 204)))))
                 .addContainerGap(50, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -179,9 +208,11 @@ public class FrmLogIn extends javax.swing.JFrame {
                 .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(28, 28, 28)
                 .addComponent(lblPassword)
-                .addGap(18, 18, 18)
-                .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addGap(21, 21, 21)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(pwdPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLogIn)
                     .addComponent(btnExit))
@@ -216,6 +247,14 @@ public class FrmLogIn extends javax.swing.JFrame {
         System.exit(0);
     }//GEN-LAST:event_btnExitActionPerformed
 
+    private void chkShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPasswordActionPerformed
+        if (chkShowPassword.isSelected()) {
+            pwdPassword.setEchoChar((char) 0);   
+        } else {
+            pwdPassword.setEchoChar('•');        
+        }
+    }//GEN-LAST:event_chkShowPasswordActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -244,6 +283,7 @@ public class FrmLogIn extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnExit;
     private javax.swing.JButton btnLogIn;
+    private javax.swing.JCheckBox chkShowPassword;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

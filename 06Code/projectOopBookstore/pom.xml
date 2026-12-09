@@ -11,12 +11,11 @@
     <name>projectOopBookstore</name>
 
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>27</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <exec.mainClass>ec.edu.espe.projectBookstore.view.MainTest</exec.mainClass>
     </properties>
 
-    <!-- Repositorio local del proyecto: solo para AbsoluteLayout.jar (no está en Maven Central) -->
     <repositories>
         <repository>
             <id>project-lib</id>
@@ -28,11 +27,10 @@
     </repositories>
     
     <dependencies>
-        <!-- MongoDB (mongosh / Atlas): driver Java sync; trae bson y driver-core -->
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver-sync</artifactId>
-            <version>5.2.1</version>
+            <version>5.6.1</version>
         </dependency>
         
         <dependency>
@@ -41,14 +39,12 @@
             <version>11.2.1</version>
         </dependency>
 
-        <!-- Layout de NetBeans (org.netbeans.lib.awtextra) usado por los formularios Swing -->
         <dependency>
             <groupId>local.libs</groupId>
             <artifactId>absolutelayout</artifactId>
             <version>1.0</version>
         </dependency>
 
-        <!-- Pruebas: los tests usan JUnit 4 (org.junit.*); hamcrest-core 1.3 llega con él -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
@@ -62,12 +58,12 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>3.5.4</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.4.1</version>
+                <version>3.5.0</version>
                 <configuration>
                     <archive>
                         <manifest>
@@ -79,7 +75,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
+                <version>3.15.0</version>
                 <configuration>
                     <compilerArgs>
                         <arg>--enable-preview</arg>

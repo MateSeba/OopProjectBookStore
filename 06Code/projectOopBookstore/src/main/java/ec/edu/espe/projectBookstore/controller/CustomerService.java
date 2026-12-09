@@ -55,6 +55,10 @@ public class CustomerService {
         Document document = collection().find(Filters.eq("id", id)).first();
         return document == null ? null : fromDocument(document);
     }
+    
+    public Customer findLoggedCustomer() {
+    return findById(Integer.parseInt(UserLogin.getIdUser()));
+    }
 
     /**
      * Saves the changes of a customer. The password inside the customer is the NEW

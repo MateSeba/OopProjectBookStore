@@ -142,15 +142,12 @@ public class DlgCustomer extends javax.swing.JDialog {
 
         jLabel1.setText("Nombre:");
         jLabel1.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel2.setText("Email:");
         jLabel2.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel3.setText("Fecha de nacimiento:");
         jLabel3.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
 
         btnSave.setText("Guardar");
         btnSave.setBackground(new java.awt.Color(0, 0, 102));
@@ -195,15 +192,12 @@ public class DlgCustomer extends javax.swing.JDialog {
 
         jLabel5.setText("Teléfono:");
         jLabel5.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel8.setText("Calle principal:");
         jLabel8.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel9.setText("Calle secundaria:");
         jLabel9.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
 
         txtPhone.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -213,11 +207,9 @@ public class DlgCustomer extends javax.swing.JDialog {
 
         jLabel10.setText("Sector:");
         jLabel10.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel11.setText("Referencia:");
         jLabel11.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
 
         txtReference.setColumns(20);
         txtReference.setRows(5);
@@ -225,7 +217,6 @@ public class DlgCustomer extends javax.swing.JDialog {
 
         lblPassword.setText("Contraseña:");
         lblPassword.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
-        lblPassword.setForeground(new java.awt.Color(0, 0, 0));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -233,7 +224,7 @@ public class DlgCustomer extends javax.swing.JDialog {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 585, Short.MAX_VALUE)
+                .addGap(0, 582, Short.MAX_VALUE)
                 .addComponent(btnSave)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnCancel)

@@ -1,4 +1,7 @@
 package ec.edu.espe.projectBookstore.view;
+
+import javax.swing.Timer;
+
 /**
  *
  * @author Michael
@@ -12,6 +15,12 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
      */
     public BrainTrainingBookStoreSplash() {
         initComponents();
+        Timer timer = new Timer(7000, e ->{
+        this.dispose();
+        new FrmLogIn().setVisible(true);
+        });
+        timer.setRepeats(false);
+        timer.start();
     }
 
     /**
