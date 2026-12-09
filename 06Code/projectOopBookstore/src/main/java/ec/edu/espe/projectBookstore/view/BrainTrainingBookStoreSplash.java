@@ -13,14 +13,19 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
     /**
      * Creates new form BrainTrainingBookStoreSplash
      */
+    private Timer timer;
+
     public BrainTrainingBookStoreSplash() {
         initComponents();
-        Timer timer = new Timer(7000, e ->{
-        this.dispose();
-        new FrmLogIn().setVisible(true);
-        });
+        timer = new Timer(7000, e -> openLogin());
         timer.setRepeats(false);
         timer.start();
+    }
+
+    private void openLogin() {
+        timer.stop();
+        dispose();
+        new FrmLogIn().setVisible(true);
     }
 
     /**
@@ -99,8 +104,7 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void lblImageSplashMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblImageSplashMouseClicked
-        this.dispose();
-        new FrmLogIn().setVisible(true);
+        openLogin();
     }//GEN-LAST:event_lblImageSplashMouseClicked
 
     /**
