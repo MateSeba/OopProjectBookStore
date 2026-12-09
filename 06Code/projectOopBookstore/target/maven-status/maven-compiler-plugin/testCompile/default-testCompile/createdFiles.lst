@@ -1,0 +1,15 @@
+ec\edu\espe\projectBookstore\model\OrderDetailTest.class
+ec\edu\espe\projectBookstore\model\BookTest.class
+ec\edu\espe\projectBookstore\model\CategoryTest.class
+ec\edu\espe\projectBookstore\model\InventoryTest.class
+ec\edu\espe\projectBookstore\model\DeliveryDriverTest.class
+ec\edu\espe\projectBookstore\model\OrderTest.class
+ec\edu\espe\projectBookstore\model\PublisherTest.class
+ec\edu\espe\projectBookstore\model\AddressTest.class
+ec\edu\espe\projectBookstore\model\ReviewTest.class
+ec\edu\espe\projectBookstore\model\DeliveryAssignmentTest.class
+ec\edu\espe\projectBookstore\model\ShoppingCartTest.class
+ec\edu\espe\projectBookstore\model\NotificationTest.class
+ec\edu\espe\projectBookstore\model\AuthorTest.class
+ec\edu\espe\projectBookstore\model\CustomerTest.class
+ec\edu\espe\projectBookstore\model\PaymentTest.class

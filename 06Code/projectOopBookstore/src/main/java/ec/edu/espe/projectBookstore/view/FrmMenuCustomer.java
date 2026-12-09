@@ -54,13 +54,13 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
             .addGap(0, 479, Short.MAX_VALUE)
         );
 
-        itmLogOut.setText("User");
+        itmLogOut.setText("Usuario");
 
-        itmEditInformation.setText("Edit  Information");
+        itmEditInformation.setText("Editar Información");
         itmEditInformation.addActionListener(this::itmEditInformationActionPerformed);
         itmLogOut.add(itmEditInformation);
 
-        jMenuItem4.setText("LogOut");
+        jMenuItem4.setText("Cerrar sesión");
         jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
         itmLogOut.add(jMenuItem4);
 
@@ -68,11 +68,11 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
         jMenu1.setText("Comprar libros");
 
-        jMenuItem1.setText("Add Books to shopcart");
+        jMenuItem1.setText("Agregar libros al carrito");
         jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
         jMenu1.add(jMenuItem1);
 
-        jMenuItem2.setText("Shopcart");
+        jMenuItem2.setText("Carrito");
         jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
         jMenu1.add(jMenuItem2);
 
