@@ -6,7 +6,7 @@ import ec.edu.espe.projectBookstore.controller.MongoConnection;
  *
  * @author Michael
  */
-public class MainTest {
+public class Main {
     public static void main(String[] args) {
         try {
             MongoConnection.getDataBase().runCommand(new org.bson.Document("ping", 1));
