@@ -30,7 +30,7 @@
         </Property>
       </Properties>
       <AuxValues>
-        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new PanelImage(&quot;/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_AdminBackground.png&quot;)"/>
+        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new PanelImage(&quot;/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_CustomerBackground.png&quot;)"/>
       </AuxValues>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -58,10 +58,10 @@
                   <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Component id="lblTitle3" min="-2" pref="297" max="-2" attributes="0"/>
-                      <Component id="scrlDetails" min="-2" pref="574" max="-2" attributes="0"/>
                       <Component id="jPanel3" min="-2" pref="121" max="-2" attributes="0"/>
+                      <Component id="scrlDetails" alignment="0" min="-2" pref="615" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="57" max="32767" attributes="0"/>
+                  <EmptySpace pref="16" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -82,7 +82,7 @@
                       </Group>
                       <Component id="scrlOrders" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="44" max="32767" attributes="0"/>
+                  <EmptySpace pref="43" max="32767" attributes="0"/>
                   <Component id="btnClose" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
               </Group>
@@ -218,10 +218,10 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="374" max="-2" attributes="0"/>
+              <Group type="102" alignment="1" attributes="0">
+                  <EmptySpace pref="456" max="32767" attributes="0"/>
                   <Component id="lblTitle1" min="-2" pref="297" max="-2" attributes="0"/>
-                  <EmptySpace pref="529" max="32767" attributes="0"/>
+                  <EmptySpace min="-2" pref="447" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>

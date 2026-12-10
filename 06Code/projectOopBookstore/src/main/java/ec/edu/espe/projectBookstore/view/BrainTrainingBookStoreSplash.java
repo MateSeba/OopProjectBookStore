@@ -13,13 +13,46 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
     /**
      * Creates new form BrainTrainingBookStoreSplash
      */
+    private static final int LOAD_TIME_MS = 7000;
+    private static final int TICK_MS = 50;
+
     private Timer timer;
+    private javax.swing.JProgressBar prgLoading;
+    private int elapsedMs = 0;
 
     public BrainTrainingBookStoreSplash() {
         initComponents();
-        timer = new Timer(7000, e -> openLogin());
-        timer.setRepeats(false);
+        createProgressBar();
+        startLoading();
+    }
+
+    private void createProgressBar() {
+        prgLoading = new javax.swing.JProgressBar(0, 100);
+        prgLoading.setStringPainted(true);
+        prgLoading.setForeground(new java.awt.Color(44, 42, 80));
+        prgLoading.setBackground(java.awt.Color.WHITE);
+        jPanel1.add(prgLoading, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 482, 740, 18));
+        jPanel1.setComponentZOrder(prgLoading, 0);
+        jPanel1.revalidate();
+        jPanel1.repaint();
+    }
+
+    private void startLoading() {
+        timer = new Timer(TICK_MS, e -> updateProgress());
         timer.start();
+    }
+
+    private void updateProgress() {
+        elapsedMs += TICK_MS;
+        int percent = Math.min(100, elapsedMs * 100 / LOAD_TIME_MS);
+        int secondsLeft = (int) Math.ceil((LOAD_TIME_MS - elapsedMs) / 1000.0);
+
+        prgLoading.setValue(percent);
+        prgLoading.setString("Cargando... " + Math.max(secondsLeft, 0) + " s");
+
+        if (percent >= 100) {
+            openLogin();
+        }
     }
 
     private void openLogin() {

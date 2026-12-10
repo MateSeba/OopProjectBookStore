@@ -34,7 +34,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
         jMenuBar1 = new javax.swing.JMenuBar();
         itmLogOut = new javax.swing.JMenu();
         itmEditInformation = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
+        itmLogOutCustomer = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
@@ -60,9 +60,9 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
         itmEditInformation.addActionListener(this::itmEditInformationActionPerformed);
         itmLogOut.add(itmEditInformation);
 
-        jMenuItem4.setText("Cerrar sesión");
-        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
-        itmLogOut.add(jMenuItem4);
+        itmLogOutCustomer.setText("Cerrar sesión");
+        itmLogOutCustomer.addActionListener(this::itmLogOutCustomerActionPerformed);
+        itmLogOut.add(itmLogOutCustomer);
 
         jMenuBar1.add(itmLogOut);
 
@@ -106,13 +106,13 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     new FrmMenuCustomerEdithInformation().setVisible(true);
     }//GEN-LAST:event_itmEditInformationActionPerformed
 
-    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+    private void itmLogOutCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmLogOutCustomerActionPerformed
         this.dispose();
         UserLogin.LogOut();
         CartSession.clear();
         FrmLogIn frmLogin = new FrmLogIn();
         frmLogin.setVisible(true);
-    }//GEN-LAST:event_jMenuItem4ActionPerformed
+    }//GEN-LAST:event_itmLogOutCustomerActionPerformed
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         FrmAddBooksCartShop frmAddBooksCartShop = new FrmAddBooksCartShop();
@@ -156,12 +156,12 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem itmEditInformation;
     private javax.swing.JMenu itmLogOut;
+    private javax.swing.JMenuItem itmLogOutCustomer;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JMenuItem menuOrder;
     // End of variables declaration//GEN-END:variables
