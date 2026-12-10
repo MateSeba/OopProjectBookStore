@@ -76,6 +76,7 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         txtBookStore = new javax.swing.JLabel();
         lblImageSplash = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
+        txtVersión = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -121,6 +122,11 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 500));
+
+        txtVersión.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
+        txtVersión.setForeground(new java.awt.Color(0, 0, 0));
+        txtVersión.setText("Versión 0.9");
+        jPanel1.add(txtVersión, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 20, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -172,5 +178,6 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
     private javax.swing.JLabel txtBookStore;
     private javax.swing.JLabel txtBrain;
     private javax.swing.JLabel txtTraining;
+    private javax.swing.JLabel txtVersión;
     // End of variables declaration//GEN-END:variables
 }
