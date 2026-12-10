@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: ec.edu.espe.projectBookstore.model.InventoryTest
--------------------------------------------------------------------------------
-Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in ec.edu.espe.projectBookstore.model.InventoryTest
