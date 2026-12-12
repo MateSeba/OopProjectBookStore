@@ -144,7 +144,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void itmEditInformationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmEditInformationActionPerformed
-    new DlgEditCustomerInfo().setVisible(true);
+    new FrmMenuCustomerEditInformation().setVisible(true);
     }//GEN-LAST:event_itmEditInformationActionPerformed
 
     private void itmLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmLogOutActionPerformed
