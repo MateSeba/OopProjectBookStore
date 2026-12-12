@@ -9,7 +9,7 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 /**
  *
- * @category Michael
+ * @author Mateo Dominguez, Brain Training, @ESPE
  */
 public class FrmMenuManagerCustomer extends javax.swing.JFrame {
     private static final String TITLE = "Clientes";

@@ -51,7 +51,7 @@ public class Review {
      */
     public void setScore(int score) {
         if (score < 1 || score > 5) {
-            throw new IllegalArgumentException("The score must be between 1 and 5");
+            throw new IllegalArgumentException("La puntuación debe estar entre 1 y 5 puntos");
         }
         this.score = score;
     }
@@ -114,13 +114,13 @@ public class Review {
     
     public void postReview(List<Review> reviews) {
         if (score < 1 || score > 5) {
-            throw new IllegalArgumentException("The score must be between 1 and 5");
+            throw new IllegalArgumentException("La puntuación debe estar entre 1 y 5 puntos");
             }
         if (comment == null || comment.trim().isEmpty()) {
-            throw new IllegalArgumentException("The comment cannot be empty");
+            throw new IllegalArgumentException("La reseña no puede estar vació");
         }
         if (book == null || customer == null) {
-            throw new IllegalArgumentException("The review needs a book and a customer");
+            throw new IllegalArgumentException("La reseña necesita un libro y un autor");
         }
         if (reviews.contains(this)) {
             return;   // the same review is never posted twice
@@ -130,7 +130,7 @@ public class Review {
     }
     
         @Override
-    public String toString() {
-        return "Review{" + "id=" + id + ", score=" + score + ", comment=" + comment + ", date=" + date + ", book=" + book + ", customer=" + customer + '}';
-    }
+        public String toString() {
+            return "Reseña{" + "id=" + id + ", puntuación=" + score + ", comentario=" + comment + ", date=" + date + ", book=" + book + ", customer=" + customer + '}';
+        }
 }

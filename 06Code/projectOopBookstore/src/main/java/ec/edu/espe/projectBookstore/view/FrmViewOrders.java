@@ -1,5 +1,6 @@
 package ec.edu.espe.projectBookstore.view;
 
+import ec.edu.espe.projectBookstore.controller.DeliveryService;
 import ec.edu.espe.projectBookstore.controller.OrderService;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ public class FrmViewOrders extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmViewOrders.class.getName());
     
     private final OrderService orderService = new OrderService();
+    private final DeliveryService deliveryService = new DeliveryService();
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     private List<Document> orders = new ArrayList<>();
     private DefaultTableModel orderModel;
@@ -32,7 +34,7 @@ public class FrmViewOrders extends javax.swing.JFrame {
     
     private void setupTables() {
         orderModel = new DefaultTableModel(
-                new Object[]{"ID", "Fecha", "Estado", "Método de pago", "Total"}, 0) {
+                new Object[]{"ID", "Fecha", "Estado", "Método de pago", "Total", "Repartidor", "Teléfono"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -69,12 +71,38 @@ public class FrmViewOrders extends javax.swing.JFrame {
                 dateFormat.format(orderService.dateOf(order)),
                 order.getString("status"),
                 order.getString("paymentMethod"),
-                String.format("$%.2f", ((Number) order.get("total")).doubleValue())
+                String.format("$%.2f", ((Number) order.get("total")).doubleValue()),
+                driverName(order),
+                driverPhone(order)
             });
         }
         if (orders.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Todavía no tienes pedidos.");
         }
+    }
+    
+    private Document driverOf(Document order) {
+        if ("Cancelado".equals(order.getString("status"))) {
+            return null;
+        }
+        try {
+            return deliveryService.findDriverOfOrder(((Number) order.get("id")).intValue());
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    private String driverName(Document order) {
+        Document driver = driverOf(order);
+        return driver == null ? "Sin asignar" : driver.getString("name");
+    }
+
+    private String driverPhone(Document order) {
+        Document driver = driverOf(order);
+        if (driver == null || driver.getString("phone") == null || driver.getString("phone").isBlank()) {
+            return "-";
+        }
+        return driver.getString("phone");
     }
 
     private void showDetails() {

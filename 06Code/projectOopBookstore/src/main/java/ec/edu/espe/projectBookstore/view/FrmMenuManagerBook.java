@@ -7,7 +7,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  *
- * @author Michael
+ * @author Mateo Dominguez, Brain Training, @ESPE
  */
 public class FrmMenuManagerBook extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuManagerBook.class.getName());

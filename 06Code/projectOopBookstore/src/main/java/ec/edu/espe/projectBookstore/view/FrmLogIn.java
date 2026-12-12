@@ -30,6 +30,7 @@ public class FrmLogIn extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
                     openWindow(new FrmMenuCustomer());
                     }
+                case DRIVER -> openWindow(new FrmMenuDriver());
                 default -> showError("Usuario o contraseña incorrectos.");
             }
         } catch (Exception e) {

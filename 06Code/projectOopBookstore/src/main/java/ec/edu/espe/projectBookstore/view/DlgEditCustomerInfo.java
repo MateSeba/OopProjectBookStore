@@ -14,15 +14,15 @@ import ec.edu.espe.projectBookstore.controller.PasswordCipher;
  *
  * @author Michael
  */
-public class FrmMenuCustomerEdithInformation extends javax.swing.JFrame {
+public class DlgEditCustomerInfo extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger =
-        java.util.logging.Logger.getLogger(FrmMenuCustomerEdithInformation.class.getName());
+        java.util.logging.Logger.getLogger(DlgEditCustomerInfo.class.getName());
     private final CustomerService customerService = new CustomerService();
     private int customerId;
     /**
      * Creates new form FrmMenuCustomerEdithInformation
      */
-    public FrmMenuCustomerEdithInformation() {
+    public DlgEditCustomerInfo() {
         initComponents();
        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -290,7 +290,7 @@ public class FrmMenuCustomerEdithInformation extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmMenuCustomerEdithInformation().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new DlgEditCustomerInfo().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

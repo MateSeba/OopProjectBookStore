@@ -21,14 +21,16 @@ import org.bson.Document;
  * @author Mateo Dominguez, Brain Training, @ESPE
  */
 public class OrderService {
-        public static final List<String> PAYMENT_METHODS = List.of("Efectivo", "Tarjeta", "Transferencia");
+
+    public static final List<String> PAYMENT_METHODS = List.of("Efectivo", "Tarjeta", "Transferencia");
     private final PricingService pricing = new PricingService();
-    private final CustomerService customerService = new CustomerService();  
+    private final CustomerService customerService = new CustomerService();
     private static final String COLLECTION = "Orders";
-    public static final List<String> STATUSES =
-            List.of("Confirmado", "Asignado", "Entregado", "Cancelado");
+    public static final List<String> STATUSES
+            = List.of("Confirmado", "Asignado", "En camino", "Entregado", "Fallido", "Cancelado");
 
     private final BookService bookService = new BookService();
+    private final NotificationService notifications = new NotificationService();
 
     public List<Document> findLoggedCustomerOrders() {
         int customerId = Integer.parseInt(UserLogin.getIdUser());
@@ -73,13 +75,24 @@ public class OrderService {
             throw new IllegalArgumentException("El pedido no existe.");
         }
         String current = order.getString("status");
-        if ("Cancelado".equals(current)) {
-            throw new IllegalArgumentException("Un pedido cancelado no se puede modificar.");
-        }
-        if ("Entregado".equals(current) && "Cancelado".equals(newStatus)) {
-            throw new IllegalArgumentException("Un pedido entregado no se puede cancelar.");
-        }
         collection().updateOne(Filters.eq("id", orderId), Updates.set("status", newStatus));
+        if ("Cancelado".equals(newStatus)) {
+            restoreStockOf(order);
+            closeRelatedRecords(orderId);
+        }
+        if ("Entregado".equals(newStatus)) {
+            collectCashPayment(orderId);
+        }
+        notifications.create(((Number) order.get("customerId")).intValue(),
+                statusMessage(orderId, newStatus));
+    }
+
+    private void restoreStockOf(Document order) {
+        List<Document> details = order.getList("details", Document.class, new ArrayList<>());
+        for (Document d : details) {
+            bookService.changeStock(((Number) d.get("bookId")).intValue(),
+                    ((Number) d.get("quantity")).intValue());
+        }
     }
 
     public List<Object[]> detailRows(Document order) {
@@ -96,8 +109,12 @@ public class OrderService {
 
     public Date dateOf(Document order) {
         Object value = order.get("date");
-        if (value instanceof Date date) return date;
-        if (value instanceof Number millis) return new Date(millis.longValue());
+        if (value instanceof Date date) {
+            return date;
+        }
+        if (value instanceof Number millis) {
+            return new Date(millis.longValue());
+        }
         return null;
     }
 
@@ -105,8 +122,8 @@ public class OrderService {
         Book book = bookService.findById(bookId);
         return book == null ? "Libro #" + bookId : book.getTitle();
     }
-    
-        public int placeOrder(ShoppingCart cart, String paymentMethod) {
+
+    public int placeOrder(ShoppingCart cart, String paymentMethod) {
         if (UserLogin.getIdUser() == null) {
             throw new IllegalStateException("Inicia sesión para comprar.");
         }
@@ -129,80 +146,124 @@ public class OrderService {
             } catch (IllegalArgumentException e) {
                 restoreStock(reserved);
                 throw new IllegalArgumentException(
-                    "No hay stock suficiente de: " + item.getBook().getTitle());
-                }
-        reserved.add(item);
-    }
-
-    try {
-        MongoCollection<Document> orders = collection();
-        int id = nextId(orders);
-
-        List<Document> details = new ArrayList<>();
-        int detailId = 1;
-        for (OrderDetail item : cart.getItems()) {
-            details.add(new Document("id", detailId++)
-                    .append("bookId", item.getBook().getId())
-                    .append("quantity", item.getQuantity())
-                    .append("unitPrice", Double.valueOf(Float.toString(item.getUnitPrice()))));
+                        "No hay stock suficiente de: " + item.getBook().getTitle());
+            }
+            reserved.add(item);
         }
-        Address a = customer.getAddress();
-        orders.insertOne(new Document("id", id)
-                .append("date", new Date())
-                .append("subtotal", price.subtotal().doubleValue())
-                .append("discount", price.discount().doubleValue())
-                .append("iva", price.iva().doubleValue())
-                .append("shipping", price.shipping().doubleValue())
-                .append("total", price.total().doubleValue())
-                .append("status", STATUSES.get(0))
-                .append("paymentMethod", paymentMethod)
-                .append("customerId", customer.getId())
-                .append("shippingAddress", new Document("mainStreet", a.getMainStreet())
-                        .append("secondaryStreet", a.getSecondaryStreet())
-                        .append("sector", a.getSector())
-                        .append("reference", a.getReference()))
-                .append("details", details));
-         try {
-            registerPayment(id, price.total().doubleValue(), paymentMethod);
+        try {
+            MongoCollection<Document> orders = collection();
+            int id = nextId(orders);
+
+            List<Document> details = new ArrayList<>();
+            int detailId = 1;
+            for (OrderDetail item : cart.getItems()) {
+                details.add(new Document("id", detailId++)
+                        .append("bookId", item.getBook().getId())
+                        .append("quantity", item.getQuantity())
+                        .append("unitPrice", Double.valueOf(Float.toString(item.getUnitPrice()))));
+            }
+            Address a = customer.getAddress();
+            orders.insertOne(new Document("id", id)
+                    .append("date", new Date())
+                    .append("subtotal", price.subtotal().doubleValue())
+                    .append("discount", price.discount().doubleValue())
+                    .append("iva", price.iva().doubleValue())
+                    .append("shipping", price.shipping().doubleValue())
+                    .append("total", price.total().doubleValue())
+                    .append("status", STATUSES.get(0))
+                    .append("paymentMethod", paymentMethod)
+                    .append("customerId", customer.getId())
+                    .append("shippingAddress", new Document("mainStreet", a.getMainStreet())
+                            .append("secondaryStreet", a.getSecondaryStreet())
+                            .append("sector", a.getSector())
+                            .append("reference", a.getReference()))
+                    .append("details", details));
+            try {
+                registerPayment(id, price.total().doubleValue(), paymentMethod);
+            } catch (RuntimeException e) {
+                orders.deleteOne(Filters.eq("id", id));
+                throw e;
+            }
+            try {
+                notifications.create(customer.getId(), "Tu pedido #" + id + " fue confirmado.");
+            } catch (RuntimeException ignored) {
+            }
+            return id;
         } catch (RuntimeException e) {
-            orders.deleteOne(Filters.eq("id", id));
+            restoreStock(reserved);
             throw e;
         }
-        return id;
-    } catch (RuntimeException e) {
-        restoreStock(reserved);
-        throw e;
     }
-}
 
-private void restoreStock(List<OrderDetail> reserved) {
-    for (OrderDetail item : reserved) {
-        BookService bookService = new BookService(); 
-        bookService.changeStock(item.getBook().getId(), item.getQuantity());
+    private void restoreStock(List<OrderDetail> reserved) {
+        for (OrderDetail item : reserved) {
+            BookService bookService = new BookService();
+            bookService.changeStock(item.getBook().getId(), item.getQuantity());
+        }
     }
-}
 
-private int nextId(MongoCollection<Document> orders) {
-    Document last = orders.find().sort(Sorts.descending("id")).first();
-    return last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
-}
+    private int nextId(MongoCollection<Document> orders) {
+        Document last = orders.find().sort(Sorts.descending("id")).first();
+        return last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
+    }
 
-private void registerPayment(int orderId, double amount, String method) {
-    MongoCollection<Document> payments =
-            MongoConnection.getDataBase().getCollection("Payments");
+    private void registerPayment(int orderId, double amount, String method) {
+        MongoCollection<Document> payments
+                = MongoConnection.getDataBase().getCollection("Payments");
 
-    Document last = payments.find().sort(Sorts.descending("id")).first();
-    int id = last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
+        Document last = payments.find().sort(Sorts.descending("id")).first();
+        int id = last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
 
-    payments.insertOne(new Document("id", id)
-            .append("orderId", orderId)
-            .append("amount", amount)
-            .append("date", new Date())
-            .append("paymentMethod", method)
-            .append("status", "Efectivo".equals(method) ? "Pending" : "Completed")
-            .append("referenceNumber", "REF-" + id));
-}
+        payments.insertOne(new Document("id", id)
+                .append("orderId", orderId)
+                .append("amount", amount)
+                .append("date", new Date())
+                .append("paymentMethod", method)
+                .append("status", "Efectivo".equals(method) ? "Pending" : "Completed")
+                .append("referenceNumber", "REF-" + id));
+    }
+    
+
     private MongoCollection<Document> collection() {
         return MongoConnection.getDataBase().getCollection(COLLECTION);
+    }
+
+    private void restoreStockOf(Document order) {
+        List<Document> details = order.getList("details", Document.class, new ArrayList<>());
+        for (Document d : details) {
+            bookService.changeStock(((Number) d.get("bookId")).intValue(),
+                    ((Number) d.get("quantity")).intValue());
+        }
+    }
+
+    private void closeRelatedRecords(int orderId) {
+        MongoCollection<Document> payments =
+                MongoConnection.getDataBase().getCollection("Payments");
+        payments.updateMany(
+                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Completed")),
+                Updates.set("status", "Refunded"));
+        payments.updateMany(
+                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
+                Updates.set("status", "Cancelled"));
+        MongoConnection.getDataBase().getCollection("DeliveryAssignments")
+                .updateMany(Filters.eq("orderId", orderId), Updates.set("status", "Cancelado"));
+    }
+
+    private void collectCashPayment(int orderId) {
+        MongoConnection.getDataBase().getCollection("Payments").updateMany(
+                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
+                Updates.set("status", "Completed"));
+    }
+
+    private String statusMessage(int orderId, String status) {
+        return switch (status) {
+            case "Asignado" -> "Tu pedido #" + orderId + " fue asignado a un repartidor.";
+            case "En camino" -> "Tu pedido #" + orderId + " está en camino.";
+            case "Entregado" -> "Tu pedido #" + orderId + " fue entregado. ¡Ya puedes reseñar tus libros!";
+            case "Fallido" -> "No pudimos entregar tu pedido #" + orderId
+                    + ". Lo reprogramaremos o te avisaremos si se cancela.";
+            case "Cancelado" -> "Tu pedido #" + orderId + " fue cancelado.";
+            default -> "Tu pedido #" + orderId + " cambió a: " + status + ".";
+        };
     }
 }

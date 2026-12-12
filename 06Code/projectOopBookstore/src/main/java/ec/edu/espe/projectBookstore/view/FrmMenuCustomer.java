@@ -1,10 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.projectBookstore.view;
 
 import ec.edu.espe.projectBookstore.controller.CartSession;
+import ec.edu.espe.projectBookstore.controller.NotificationService;
 import ec.edu.espe.projectBookstore.controller.UserLogin;
 /**
  *
@@ -13,12 +10,34 @@ import ec.edu.espe.projectBookstore.controller.UserLogin;
 public class FrmMenuCustomer extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuCustomer.class.getName());
+    
+    private final NotificationService notificationService = new NotificationService();
 
-    /**
-     * Creates new form MenuManage
-     */
     public FrmMenuCustomer() {
         initComponents();
+        refreshNotificationsMenu();
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowActivated(java.awt.event.WindowEvent e) {
+                refreshNotificationsMenu();
+            }
+        });
+    }
+    
+    private void openNotifications() {
+        new FrmNotifications().setVisible(true);
+    }
+
+    private void refreshNotificationsMenu() {
+        try {
+            menuNotifications.setText("Notificaciones (" + notificationService.countUnread() + ")");
+        } catch (RuntimeException e) {
+            menuNotifications.setText("Notificaciones");
+        }
+    }
+    
+    private void openReviews() {
+        new FrmReviews().setVisible(true);
     }
 
     /**
@@ -32,14 +51,18 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
         jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_CustomerBackground.png");
         jMenuBar1 = new javax.swing.JMenuBar();
-        itmLogOut = new javax.swing.JMenu();
+        menuUser = new javax.swing.JMenu();
         itmEditInformation = new javax.swing.JMenuItem();
-        itmLogOutCustomer = new javax.swing.JMenuItem();
+        itmLogOut = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        itmAddCart = new javax.swing.JMenuItem();
+        itmCart = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        menuOrder = new javax.swing.JMenuItem();
+        itmViewOrder = new javax.swing.JMenuItem();
+        menuNotifications = new javax.swing.JMenu();
+        itmViewNotifications = new javax.swing.JCheckBoxMenuItem();
+        jMenu3 = new javax.swing.JMenu();
+        itmReviews = new javax.swing.JCheckBoxMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -54,37 +77,55 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
             .addGap(0, 479, Short.MAX_VALUE)
         );
 
-        itmLogOut.setText("Usuario");
+        menuUser.setText("Usuario");
 
         itmEditInformation.setText("Editar Información");
         itmEditInformation.addActionListener(this::itmEditInformationActionPerformed);
-        itmLogOut.add(itmEditInformation);
+        menuUser.add(itmEditInformation);
 
-        itmLogOutCustomer.setText("Cerrar sesión");
-        itmLogOutCustomer.addActionListener(this::itmLogOutCustomerActionPerformed);
-        itmLogOut.add(itmLogOutCustomer);
+        itmLogOut.setText("Cerrar sesión");
+        itmLogOut.addActionListener(this::itmLogOutActionPerformed);
+        menuUser.add(itmLogOut);
 
-        jMenuBar1.add(itmLogOut);
+        jMenuBar1.add(menuUser);
 
         jMenu1.setText("Comprar libros");
 
-        jMenuItem1.setText("Agregar libros al carrito");
-        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
-        jMenu1.add(jMenuItem1);
+        itmAddCart.setText("Agregar libros al carrito");
+        itmAddCart.addActionListener(this::itmAddCartActionPerformed);
+        jMenu1.add(itmAddCart);
 
-        jMenuItem2.setText("Carrito");
-        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
-        jMenu1.add(jMenuItem2);
+        itmCart.setText("Carrito");
+        itmCart.addActionListener(this::itmCartActionPerformed);
+        jMenu1.add(itmCart);
 
         jMenuBar1.add(jMenu1);
 
         jMenu2.setText("Orden");
 
-        menuOrder.setText("Ver la Orden");
-        menuOrder.addActionListener(this::menuOrderActionPerformed);
-        jMenu2.add(menuOrder);
+        itmViewOrder.setText("Ver la Orden");
+        itmViewOrder.addActionListener(this::itmViewOrderActionPerformed);
+        jMenu2.add(itmViewOrder);
 
         jMenuBar1.add(jMenu2);
+
+        menuNotifications.setText("Notificaciones");
+
+        itmViewNotifications.setSelected(true);
+        itmViewNotifications.setText("Ver notificaciones");
+        itmViewNotifications.addActionListener(this::itmViewNotificationsActionPerformed);
+        menuNotifications.add(itmViewNotifications);
+
+        jMenuBar1.add(menuNotifications);
+
+        jMenu3.setText("Reseñas");
+
+        itmReviews.setSelected(true);
+        itmReviews.setText("Reseñar mis libros");
+        itmReviews.addActionListener(this::itmReviewsActionPerformed);
+        jMenu3.add(itmReviews);
+
+        jMenuBar1.add(jMenu3);
 
         setJMenuBar(jMenuBar1);
 
@@ -103,30 +144,38 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void itmEditInformationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmEditInformationActionPerformed
-    new FrmMenuCustomerEdithInformation().setVisible(true);
+    new DlgEditCustomerInfo().setVisible(true);
     }//GEN-LAST:event_itmEditInformationActionPerformed
 
-    private void itmLogOutCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmLogOutCustomerActionPerformed
+    private void itmLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmLogOutActionPerformed
         this.dispose();
         UserLogin.LogOut();
         CartSession.clear();
         FrmLogIn frmLogin = new FrmLogIn();
         frmLogin.setVisible(true);
-    }//GEN-LAST:event_itmLogOutCustomerActionPerformed
+    }//GEN-LAST:event_itmLogOutActionPerformed
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+    private void itmAddCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmAddCartActionPerformed
         FrmAddBooksCartShop frmAddBooksCartShop = new FrmAddBooksCartShop();
         frmAddBooksCartShop.setVisible(true);
-    }//GEN-LAST:event_jMenuItem1ActionPerformed
+    }//GEN-LAST:event_itmAddCartActionPerformed
 
-    private void menuOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuOrderActionPerformed
+    private void itmViewOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmViewOrderActionPerformed
         new FrmViewOrders().setVisible(true);
-    }//GEN-LAST:event_menuOrderActionPerformed
+    }//GEN-LAST:event_itmViewOrderActionPerformed
 
-    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+    private void itmCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmCartActionPerformed
     FrmShopCart frmShopCart = new FrmShopCart();
     frmShopCart.setVisible(true);
-    }//GEN-LAST:event_jMenuItem2ActionPerformed
+    }//GEN-LAST:event_itmCartActionPerformed
+
+    private void itmViewNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmViewNotificationsActionPerformed
+        openNotifications();
+    }//GEN-LAST:event_itmViewNotificationsActionPerformed
+
+    private void itmReviewsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmReviewsActionPerformed
+        openReviews();
+    }//GEN-LAST:event_itmReviewsActionPerformed
 
     /**
      * @param args the command line arguments
@@ -154,15 +203,19 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem itmAddCart;
+    private javax.swing.JMenuItem itmCart;
     private javax.swing.JMenuItem itmEditInformation;
-    private javax.swing.JMenu itmLogOut;
-    private javax.swing.JMenuItem itmLogOutCustomer;
+    private javax.swing.JMenuItem itmLogOut;
+    private javax.swing.JCheckBoxMenuItem itmReviews;
+    private javax.swing.JCheckBoxMenuItem itmViewNotifications;
+    private javax.swing.JMenuItem itmViewOrder;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JMenuItem menuOrder;
+    private javax.swing.JMenu menuNotifications;
+    private javax.swing.JMenu menuUser;
     // End of variables declaration//GEN-END:variables
 }

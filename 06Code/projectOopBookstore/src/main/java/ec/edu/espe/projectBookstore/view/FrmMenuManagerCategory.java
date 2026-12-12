@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  *
- * @category Michael
+ * @author Mateo Dominguez, Brain Training, @ESPE
  */
 public class FrmMenuManagerCategory extends javax.swing.JFrame {
     

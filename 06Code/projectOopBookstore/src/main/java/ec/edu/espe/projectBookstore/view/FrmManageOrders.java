@@ -1,25 +1,14 @@
 package ec.edu.espe.projectBookstore.view;
 
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.model.Sorts;
-import ec.edu.espe.projectBookstore.controller.BookService;
-import ec.edu.espe.projectBookstore.controller.CustomerService;
 import ec.edu.espe.projectBookstore.controller.OrderService;
-import static ec.edu.espe.projectBookstore.controller.OrderService.STATUSES;
-import ec.edu.espe.projectBookstore.controller.PricingService;
-import ec.edu.espe.projectBookstore.controller.UserLogin;
-import ec.edu.espe.projectBookstore.model.Address;
-import ec.edu.espe.projectBookstore.model.Customer;
-import ec.edu.espe.projectBookstore.model.OrderDetail;
-import ec.edu.espe.projectBookstore.model.ShoppingCart;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import org.bson.Document;
+import ec.edu.espe.projectBookstore.controller.DeliveryService;
 
 /**
  *
@@ -34,6 +23,8 @@ public class FrmManageOrders extends javax.swing.JFrame {
     private List<Document> orders = new ArrayList<>();
     private DefaultTableModel orderModel;
     private DefaultTableModel detailModel;
+    private final DeliveryService deliveryService = new DeliveryService();
+    private List<Document> drivers = new ArrayList<>();
 
     public FrmManageOrders() {
         initComponents();
@@ -43,6 +34,7 @@ public class FrmManageOrders extends javax.swing.JFrame {
                 OrderService.STATUSES.toArray(new String[0])));
         setupTables();
         loadOrders("");
+        loadDrivers();
     }
     
     private void setupTables() {
@@ -138,6 +130,40 @@ public class FrmManageOrders extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Estado actualizado.");
     }
     
+    private void loadDrivers() {
+        try {
+            drivers = deliveryService.findAvailableDrivers();
+        } catch (RuntimeException e) {
+            drivers = new ArrayList<>();
+        }
+        cmbDriver.removeAllItems();
+        for (Document driver : drivers) {
+            cmbDriver.addItem(driver.getString("name") + " (" + driver.getString("vehiclePlate") + ")");
+        }
+    }
+
+    private void assignDriver() {
+        int row = tblOrders.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona un pedido de la tabla.");
+            return;
+        }
+        int driverIndex = cmbDriver.getSelectedIndex();
+        if (driverIndex < 0) {
+            JOptionPane.showMessageDialog(this, "No hay repartidores registrados.");
+            return;
+        }
+        int orderId = ((Number) orders.get(row).get("id")).intValue();
+        int driverId = ((Number) drivers.get(driverIndex).get("id")).intValue();
+        try {
+            deliveryService.assign(orderId, driverId);
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+            return;
+        }
+        loadOrders(txtSearch.getText());
+        JOptionPane.showMessageDialog(this, "Repartidor asignado.");
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -162,6 +188,9 @@ public class FrmManageOrders extends javax.swing.JFrame {
         lblTitle4 = new javax.swing.JLabel();
         cmbStatus = new javax.swing.JComboBox<>();
         btnUpdate = new javax.swing.JButton();
+        lblDriver = new javax.swing.JLabel();
+        cmbDriver = new javax.swing.JComboBox<>();
+        btnAssign = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         lblTitle1 = new javax.swing.JLabel();
 
@@ -203,14 +232,17 @@ public class FrmManageOrders extends javax.swing.JFrame {
 
         lblSearch.setBackground(new java.awt.Color(0, 0, 0));
         lblSearch.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
+        lblSearch.setForeground(new java.awt.Color(0, 0, 0));
         lblSearch.setText("Buscar (cliente o orden #)");
 
         lblDetails.setBackground(new java.awt.Color(0, 0, 0));
         lblDetails.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
+        lblDetails.setForeground(new java.awt.Color(0, 0, 0));
         lblDetails.setText("Detalles de la Orden");
 
         lblStatus.setBackground(new java.awt.Color(0, 0, 0));
         lblStatus.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
+        lblStatus.setForeground(new java.awt.Color(0, 0, 0));
         lblStatus.setText("Nuevo estado:");
 
         txtSearch.addActionListener(this::txtSearchActionPerformed);
@@ -229,6 +261,7 @@ public class FrmManageOrders extends javax.swing.JFrame {
 
         lblTitle4.setBackground(new java.awt.Color(0, 0, 0));
         lblTitle4.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
+        lblTitle4.setForeground(new java.awt.Color(0, 0, 0));
         lblTitle4.setText("Tabla de pedidos");
 
         btnUpdate.setBackground(new java.awt.Color(0, 0, 153));
@@ -237,6 +270,19 @@ public class FrmManageOrders extends javax.swing.JFrame {
         btnUpdate.setText("Actualizar estado");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
+        lblDriver.setBackground(new java.awt.Color(0, 0, 0));
+        lblDriver.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
+        lblDriver.setForeground(new java.awt.Color(0, 0, 0));
+        lblDriver.setText("Repartidor:");
+
+        cmbDriver.addActionListener(this::cmbDriverActionPerformed);
+
+        btnAssign.setBackground(new java.awt.Color(0, 0, 153));
+        btnAssign.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
+        btnAssign.setForeground(new java.awt.Color(255, 255, 255));
+        btnAssign.setText("Asignar repartidor");
+        btnAssign.addActionListener(this::btnAssignActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -244,6 +290,26 @@ public class FrmManageOrders extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTitle4, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(scrlOrders, javax.swing.GroupLayout.PREFERRED_SIZE, 685, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(scrlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblStatus)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(cmbDriver, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(cmbStatus, 0, 178, Short.MAX_VALUE))
+                                .addGap(77, 77, 77)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnAssign, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(46, 46, 46))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -254,24 +320,11 @@ public class FrmManageOrders extends javax.swing.JFrame {
                                 .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(43, 43, 43)
                                 .addComponent(btnRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTitle4, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(scrlOrders, javax.swing.GroupLayout.PREFERRED_SIZE, 685, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lblStatus)
-                                .addGap(103, 103, 103)
-                                .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(lblDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(scrlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(46, 46, 46))))
+                                .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(656, 656, 656)
+                                .addComponent(lblDriver)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -283,23 +336,30 @@ public class FrmManageOrders extends javax.swing.JFrame {
                     .addComponent(btnSearch)
                     .addComponent(btnRefresh))
                 .addGap(18, 18, 18)
-                .addComponent(lblTitle4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblTitle4, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
                 .addGap(2, 2, 2)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(lblDetails)
-                        .addGap(18, 18, 18)
-                        .addComponent(scrlDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(lblStatus)
-                                .addComponent(btnUpdate))
-                            .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(scrlDetails, javax.swing.GroupLayout.DEFAULT_SIZE, 342, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblStatus)
+                            .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnUpdate)))
                     .addComponent(scrlOrders, javax.swing.GroupLayout.PREFERRED_SIZE, 397, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnClose)
-                .addGap(20, 20, 20))
+                .addGap(7, 7, 7)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnClose)
+                        .addGap(20, 20, 20))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblDriver)
+                            .addComponent(cmbDriver, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAssign))
+                        .addContainerGap())))
         );
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -352,6 +412,14 @@ public class FrmManageOrders extends javax.swing.JFrame {
         searchOrders();
     }//GEN-LAST:event_txtSearchActionPerformed
 
+    private void cmbDriverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDriverActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbDriverActionPerformed
+
+    private void btnAssignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignActionPerformed
+        assignDriver();
+    }//GEN-LAST:event_btnAssignActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -378,14 +446,17 @@ public class FrmManageOrders extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAssign;
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<String> cmbDriver;
     private javax.swing.JComboBox<String> cmbStatus;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lblDetails;
+    private javax.swing.JLabel lblDriver;
     private javax.swing.JLabel lblSearch;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTitle1;

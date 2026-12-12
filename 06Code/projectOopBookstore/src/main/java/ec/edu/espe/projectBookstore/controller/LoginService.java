@@ -11,13 +11,16 @@ import org.bson.Document;
  */
 public class LoginService {
 
-    public enum Role { ADMIN, CUSTOMER, INVALID }
+    public enum Role { ADMIN, CUSTOMER, DRIVER, INVALID }
 
     private static final String ADMINS = "Admins";
     private static final String CUSTOMERS = "Customers";
+    private static final String DRIVERS = "Drivers";
 
     public Role authenticate(String userName, String password) {
-        if (findUser(ADMINS, userName, password) != null) {
+        Document admin = findUser(ADMINS, userName, password);
+        if (admin != null) {
+            AdminSession.start(admin.get("_id"), admin.getString("name"));
             return Role.ADMIN;
         }
 
@@ -25,6 +28,12 @@ public class LoginService {
         if (customer != null) {
             new UserLogin(String.valueOf(customer.get("id")), customer.getString("name"));
             return Role.CUSTOMER;
+        }
+        
+        Document driver = findUser(DRIVERS, userName, password);
+        if (driver != null) {
+            DriverSession.start(((Number) driver.get("id")).intValue(), driver.getString("name"));
+            return Role.DRIVER;
         }
 
         return Role.INVALID;
