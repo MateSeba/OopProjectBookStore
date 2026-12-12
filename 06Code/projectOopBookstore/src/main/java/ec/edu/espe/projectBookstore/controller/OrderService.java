@@ -23,12 +23,13 @@ import org.bson.Document;
 public class OrderService {
 
     public static final List<String> PAYMENT_METHODS = List.of("Efectivo", "Tarjeta", "Transferencia");
-    private final PricingService pricing = new PricingService();
-    private final CustomerService customerService = new CustomerService();
-    private static final String COLLECTION = "Orders";
     public static final List<String> STATUSES
             = List.of("Confirmado", "Asignado", "En camino", "Entregado", "Fallido", "Cancelado");
 
+    private static final String COLLECTION = "Orders";
+
+    private final PricingService pricing = new PricingService();
+    private final CustomerService customerService = new CustomerService();
     private final BookService bookService = new BookService();
     private final NotificationService notifications = new NotificationService();
 
@@ -75,6 +76,12 @@ public class OrderService {
             throw new IllegalArgumentException("El pedido no existe.");
         }
         String current = order.getString("status");
+        if ("Cancelado".equals(current)) {
+            throw new IllegalArgumentException("Un pedido cancelado no se puede modificar.");
+        }
+        if ("Entregado".equals(current) && "Cancelado".equals(newStatus)) {
+            throw new IllegalArgumentException("Un pedido entregado no se puede cancelar.");
+        }
         collection().updateOne(Filters.eq("id", orderId), Updates.set("status", newStatus));
         if ("Cancelado".equals(newStatus)) {
             restoreStockOf(order);
@@ -85,14 +92,6 @@ public class OrderService {
         }
         notifications.create(((Number) order.get("customerId")).intValue(),
                 statusMessage(orderId, newStatus));
-    }
-
-    private void restoreStockOf(Document order) {
-        List<Document> details = order.getList("details", Document.class, new ArrayList<>());
-        for (Document d : details) {
-            bookService.changeStock(((Number) d.get("bookId")).intValue(),
-                    ((Number) d.get("quantity")).intValue());
-        }
     }
 
     public List<Object[]> detailRows(Document order) {
@@ -150,6 +149,7 @@ public class OrderService {
             }
             reserved.add(item);
         }
+
         try {
             MongoCollection<Document> orders = collection();
             int id = nextId(orders);
@@ -197,9 +197,53 @@ public class OrderService {
 
     private void restoreStock(List<OrderDetail> reserved) {
         for (OrderDetail item : reserved) {
-            BookService bookService = new BookService();
             bookService.changeStock(item.getBook().getId(), item.getQuantity());
         }
+    }
+    
+    private void restoreStockOf(Document order) {
+        List<Document> details = order.getList("details", Document.class, new ArrayList<>());
+        for (Document d : details) {
+            bookService.changeStock(((Number) d.get("bookId")).intValue(),
+                    ((Number) d.get("quantity")).intValue());
+        }
+    }
+    
+    private void closeRelatedRecords(int orderId) {
+        MongoCollection<Document> payments
+                = MongoConnection.getDataBase().getCollection("Payments");
+        payments.updateMany(
+                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Completed")),
+                Updates.set("status", "Refunded"));
+        payments.updateMany(
+                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
+                Updates.set("status", "Cancelled"));
+        MongoConnection.getDataBase().getCollection("DeliveryAssignments")
+                .updateMany(Filters.eq("orderId", orderId), Updates.set("status", "Cancelado"));
+    }
+    
+    private void collectCashPayment(int orderId) {
+        MongoConnection.getDataBase().getCollection("Payments").updateMany(
+                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
+                Updates.set("status", "Completed"));
+    }
+
+    private String statusMessage(int orderId, String status) {
+        return switch (status) {
+            case "Asignado" ->
+                "Tu pedido #" + orderId + " fue asignado a un repartidor.";
+            case "En camino" ->
+                "Tu pedido #" + orderId + " está en camino.";
+            case "Entregado" ->
+                "Tu pedido #" + orderId + " fue entregado. ¡Ya puedes reseñar tus libros!";
+            case "Fallido" ->
+                "No pudimos entregar tu pedido #" + orderId
+                + ". Lo reprogramaremos o te avisaremos si se cancela.";
+            case "Cancelado" ->
+                "Tu pedido #" + orderId + " fue cancelado.";
+            default ->
+                "Tu pedido #" + orderId + " cambió a: " + status + ".";
+        };
     }
 
     private int nextId(MongoCollection<Document> orders) {
@@ -222,48 +266,8 @@ public class OrderService {
                 .append("status", "Efectivo".equals(method) ? "Pending" : "Completed")
                 .append("referenceNumber", "REF-" + id));
     }
-    
 
     private MongoCollection<Document> collection() {
         return MongoConnection.getDataBase().getCollection(COLLECTION);
-    }
-
-    private void restoreStockOf(Document order) {
-        List<Document> details = order.getList("details", Document.class, new ArrayList<>());
-        for (Document d : details) {
-            bookService.changeStock(((Number) d.get("bookId")).intValue(),
-                    ((Number) d.get("quantity")).intValue());
-        }
-    }
-
-    private void closeRelatedRecords(int orderId) {
-        MongoCollection<Document> payments =
-                MongoConnection.getDataBase().getCollection("Payments");
-        payments.updateMany(
-                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Completed")),
-                Updates.set("status", "Refunded"));
-        payments.updateMany(
-                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
-                Updates.set("status", "Cancelled"));
-        MongoConnection.getDataBase().getCollection("DeliveryAssignments")
-                .updateMany(Filters.eq("orderId", orderId), Updates.set("status", "Cancelado"));
-    }
-
-    private void collectCashPayment(int orderId) {
-        MongoConnection.getDataBase().getCollection("Payments").updateMany(
-                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
-                Updates.set("status", "Completed"));
-    }
-
-    private String statusMessage(int orderId, String status) {
-        return switch (status) {
-            case "Asignado" -> "Tu pedido #" + orderId + " fue asignado a un repartidor.";
-            case "En camino" -> "Tu pedido #" + orderId + " está en camino.";
-            case "Entregado" -> "Tu pedido #" + orderId + " fue entregado. ¡Ya puedes reseñar tus libros!";
-            case "Fallido" -> "No pudimos entregar tu pedido #" + orderId
-                    + ". Lo reprogramaremos o te avisaremos si se cancela.";
-            case "Cancelado" -> "Tu pedido #" + orderId + " fue cancelado.";
-            default -> "Tu pedido #" + orderId + " cambió a: " + status + ".";
-        };
     }
 }

@@ -28,17 +28,17 @@ public class DeliveryService {
     private final OrderService orderService = new OrderService();
 
     public List<Document> findDrivers() {
-        return collection().find().sort(Sorts.ascending("name")).into(new ArrayList<>());
+        return collection(DRIVERS).find().sort(Sorts.ascending("name")).into(new ArrayList<>());
     }
     
     public List<Document> findAvailableDrivers() {
-        return collection().find(Filters.eq("status", AVAILABLE))
+        return collection(DRIVERS).find(Filters.eq("status", AVAILABLE))
                 .sort(Sorts.ascending("name"))
                 .into(new ArrayList<>());
     }
 
     public void assign(int orderId, int driverId) {
-        Document order = collection().find(Filters.eq("id", orderId)).first();
+        Document order = collection(ORDERS).find(Filters.eq("id", orderId)).first();
         if (order == null) {
             throw new IllegalArgumentException("El pedido no existe.");
         }
@@ -47,7 +47,7 @@ public class DeliveryService {
             throw new IllegalArgumentException(
                     "Solo se puede asignar un pedido Confirmado, Asignado o Fallido.");
         }
-        Document driver = collection().find(Filters.eq("id", driverId)).first();
+        Document driver = collection(DRIVERS).find(Filters.eq("id", driverId)).first();
         if (driver == null) {
             throw new IllegalArgumentException("El repartidor no existe.");
         }
@@ -55,7 +55,7 @@ public class DeliveryService {
             throw new IllegalArgumentException("El repartidor no está disponible.");
         }
 
-        MongoCollection<Document> assignments = collection();
+        MongoCollection<Document> assignments = collection(ASSIGNMENTS);
         assignments.deleteMany(Filters.eq("orderId", orderId));
         assignments.insertOne(new Document("id", nextId(assignments))
                 .append("orderId", orderId)
@@ -70,11 +70,11 @@ public class DeliveryService {
 
     public List<Document> findLoggedDriverDeliveries() {
         List<Integer> orderIds = new ArrayList<>();
-        for (Document assignment : collection()
+        for (Document assignment : collection(ASSIGNMENTS)
                 .find(Filters.eq("driverId", loggedDriverId()))) {
             orderIds.add(((Number) assignment.get("orderId")).intValue());
         }
-        return collection().find(Filters.in("id", orderIds))
+        return collection(ORDERS).find(Filters.in("id", orderIds))
                 .sort(Sorts.descending("id"))
                 .into(new ArrayList<>());
     }
@@ -83,7 +83,7 @@ public class DeliveryService {
         if (!DRIVER_STATUSES.contains(newStatus)) {
             throw new IllegalArgumentException("Estado no válido para un repartidor.");
         }
-        Document assignment = collection().find(Filters.and(
+        Document assignment = collection(ASSIGNMENTS).find(Filters.and(
                 Filters.eq("orderId", orderId),
                 Filters.eq("driverId", loggedDriverId()))).first();
         if (assignment == null) {
@@ -91,52 +91,21 @@ public class DeliveryService {
         }
 
         checkTransition(assignment.getString("status"), newStatus);
-        checkTransition(assignment.getString("status"), newStatus);
         orderService.updateStatus(orderId, newStatus);
-            collection(ASSIGNMENTS).updateOne(
-                    Filters.eq("id", assignment.get("id")),
-                    Updates.set("status", newStatus));
-        }
-    
-
-    private void closeRelatedRecords(int orderId) {
-        MongoCollection<Document> payments =
-                MongoConnection.getDataBase().getCollection("Payments");
-        payments.updateMany(
-                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Completed")),
-                Updates.set("status", "Refunded"));
-        payments.updateMany(
-                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
-                Updates.set("status", "Cancelled"));
-        MongoConnection.getDataBase().getCollection("DeliveryAssignments")
-                .updateMany(Filters.eq("orderId", orderId), Updates.set("status", "Cancelado"));
+        collection(ASSIGNMENTS).updateOne(
+                Filters.eq("id", assignment.get("id")),
+                Updates.set("status", newStatus));
     }
 
-    private void collectCashPayment(int orderId) {
-        MongoConnection.getDataBase().getCollection("Payments").updateMany(
-                Filters.and(Filters.eq("orderId", orderId), Filters.eq("status", "Pending")),
-                Updates.set("status", "Completed"));
-    }
-
-    private String statusMessage(int orderId, String status) {
-        return switch (status) {
-            case "Asignado" -> "Tu pedido #" + orderId + " fue asignado a un repartidor.";
-            case "En camino" -> "Tu pedido #" + orderId + " está en camino.";
-            case "Entregado" -> "Tu pedido #" + orderId + " fue entregado. ¡Ya puedes reseñar tus libros!";
-            case "Fallido" -> "No pudimos entregar tu pedido #" + orderId
-                    + ". Lo reprogramaremos o te avisaremos si se cancela.";
-            case "Cancelado" -> "Tu pedido #" + orderId + " fue cancelado.";
-            default -> "Tu pedido #" + orderId + " cambió a: " + status + ".";
-        };
-    }
 
     public Document findDriverOfOrder(int orderId) {
-        Document assignment = collection().find(Filters.eq("orderId", orderId)).first();
+        Document assignment = collection(ASSIGNMENTS).find(Filters.eq("orderId", orderId)).first();
         if (assignment == null) {
             return null;
         }
-        return collection().find(Filters.eq("id", assignment.get("driverId"))).first();
+        return collection(DRIVERS).find(Filters.eq("id", assignment.get("driverId"))).first();
     }
+
 
     public String describeAddress(Document order) {
         Document address = order.get("shippingAddress", Document.class);
@@ -168,7 +137,7 @@ public class DeliveryService {
         return last == null ? 1 : ((Number) last.get("id")).intValue() + 1;
     }
 
-    private MongoCollection<Document> collection() {
+    private MongoCollection<Document> collection(String name) {
         return MongoConnection.getDataBase().getCollection(name);
     }
 }
