@@ -1,0 +1,6 @@
+# 03 Documentation
+
+- `ListOfPossibleObjects.pdf` - candidate objects of the first analysis (version 2.0) with the
+  final decision for each one and the objects that appeared during implementation.
+- `CleanCode.pdf` - Clean Code report based on Robert C. Martin's book.
+- `Customer.jpg` - customer reference image.

@@ -1,0 +1,3 @@
+# Copy this file as config.properties (same folder as pom.xml) and replace the value.
+# config.properties is ignored by git: never upload your real password.
+mongo.uri=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER>.mongodb.net/
