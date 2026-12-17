@@ -15,6 +15,7 @@ public class FrmMenuManager extends javax.swing.JFrame {
      */
     public FrmMenuManager() {
         initComponents();
+        setLocationRelativeTo(null);
     }
     
 

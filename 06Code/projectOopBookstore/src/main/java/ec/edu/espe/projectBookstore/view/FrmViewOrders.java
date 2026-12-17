@@ -27,6 +27,7 @@ public class FrmViewOrders extends javax.swing.JFrame {
     public FrmViewOrders() {
         initComponents();
         setLocationRelativeTo(null);
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setupTables();
         loadOrders();

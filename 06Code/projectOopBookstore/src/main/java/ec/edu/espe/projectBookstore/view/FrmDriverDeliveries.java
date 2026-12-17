@@ -87,7 +87,7 @@ public class FrmDriverDeliveries extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_AdminBackground.png");
+        jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_DeliveryBackground.png");
         btnBack = new javax.swing.JButton();
         scrlDeliveries = new javax.swing.JScrollPane();
         tblDeliveries = new javax.swing.JTable();

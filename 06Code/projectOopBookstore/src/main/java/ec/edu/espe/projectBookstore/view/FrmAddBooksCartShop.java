@@ -27,6 +27,7 @@ public class FrmAddBooksCartShop extends javax.swing.JFrame {
      */
     public FrmAddBooksCartShop() {
         initComponents();
+        setLocationRelativeTo(null);
         spnQuantity.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListBooks.setOpaque(false);

@@ -15,6 +15,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
     public FrmMenuCustomer() {
         initComponents();
+        setLocationRelativeTo(null);
         refreshNotificationsMenu();
         addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

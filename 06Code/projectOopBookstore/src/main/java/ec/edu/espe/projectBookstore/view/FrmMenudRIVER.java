@@ -37,7 +37,7 @@ public class FrmMenuDriver extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_CustomerBackground.png");
+        jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_DeliveryBackground.png");
         jMenuBar1 = new javax.swing.JMenuBar();
         itmLogOut = new javax.swing.JMenu();
         itmEditInformation = new javax.swing.JMenuItem();

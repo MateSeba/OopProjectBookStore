@@ -52,6 +52,7 @@ public class FrmLogIn extends javax.swing.JFrame {
      */
     public FrmLogIn() {
         initComponents();
+        setLocationRelativeTo(null);
         getRootPane().setDefaultButton(null);
         txtUserName.addActionListener(e -> {
             pwdPassword.requestFocusInWindow();
@@ -73,11 +74,10 @@ public class FrmLogIn extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        lblImageLogin = new javax.swing.JLabel();
         lblBrainTraining = new javax.swing.JLabel();
         lblBookStore = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
         lblImgLogoLogIn = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
         lblUser = new javax.swing.JLabel();
         lblPassword = new javax.swing.JLabel();
         txtUserName = new javax.swing.JTextField();
@@ -94,9 +94,6 @@ public class FrmLogIn extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(44, 42, 80));
 
-        lblImageLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblImageLogin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_LogIn.png"))); // NOI18N
-
         lblBrainTraining.setFont(new java.awt.Font("Serif", 0, 36)); // NOI18N
         lblBrainTraining.setForeground(new java.awt.Color(237, 230, 211));
         lblBrainTraining.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -107,41 +104,43 @@ public class FrmLogIn extends javax.swing.JFrame {
         lblBookStore.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblBookStore.setText("Gimnasio Mental");
 
+        lblImgLogoLogIn.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblImgLogoLogIn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_LogoLogIn.png"))); // NOI18N
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblImageLogin, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addComponent(lblImgLogoLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblBrainTraining, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblBookStore, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(lblBrainTraining, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addComponent(lblBookStore, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(107, 107, 107)
-                .addComponent(lblImageLogin)
-                .addGap(18, 18, 18)
+                .addGap(33, 33, 33)
+                .addComponent(lblImgLogoLogIn)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblBrainTraining)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblBookStore)
-                .addContainerGap(111, Short.MAX_VALUE))
+                .addContainerGap(91, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 0, 260, 450));
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 0, 250, 370));
 
-        jPanel3.setBackground(new java.awt.Color(254, 253, 243));
+        jPanel3.setBackground(new java.awt.Color(204, 204, 204));
 
-        lblImgLogoLogIn.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblImgLogoLogIn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_LogoLogIn.png"))); // NOI18N
-
-        lblUser.setFont(new java.awt.Font("Serif", 1, 24)); // NOI18N
+        lblUser.setFont(new java.awt.Font("Serif", 1, 28)); // NOI18N
         lblUser.setText("Usuario");
 
-        lblPassword.setFont(new java.awt.Font("Serif", 1, 24)); // NOI18N
+        lblPassword.setFont(new java.awt.Font("Serif", 1, 28)); // NOI18N
         lblPassword.setText("Contraseña");
 
         txtUserName.setFont(new java.awt.Font("Serif", 0, 18)); // NOI18N
@@ -155,13 +154,13 @@ public class FrmLogIn extends javax.swing.JFrame {
         pwdPassword.addActionListener(this::pwdPasswordActionPerformed);
 
         btnLogIn.setBackground(new java.awt.Color(44, 42, 80));
-        btnLogIn.setFont(new java.awt.Font("Serif", 1, 14)); // NOI18N
+        btnLogIn.setFont(new java.awt.Font("Serif", 1, 16)); // NOI18N
         btnLogIn.setForeground(new java.awt.Color(237, 230, 211));
         btnLogIn.setText("Ingresar");
         btnLogIn.addActionListener(this::btnLogInActionPerformed);
 
         btnExit.setBackground(new java.awt.Color(44, 42, 80));
-        btnExit.setFont(new java.awt.Font("Serif", 1, 14)); // NOI18N
+        btnExit.setFont(new java.awt.Font("Serif", 1, 16)); // NOI18N
         btnExit.setForeground(new java.awt.Color(237, 230, 211));
         btnExit.setText("Salir");
         btnExit.addActionListener(this::btnExitActionPerformed);
@@ -175,52 +174,48 @@ public class FrmLogIn extends javax.swing.JFrame {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(lblImgLogoLogIn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
+                .addGap(32, 32, 32)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 111, Short.MAX_VALUE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(83, 83, 83))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(pwdPassword)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(204, 204, 204)))))
-                .addContainerGap(50, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(108, 108, 108))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addComponent(lblImgLogoLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(51, 51, 51)
                 .addComponent(lblUser, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addGap(30, 30, 30)
                 .addComponent(lblPassword)
-                .addGap(21, 21, 21)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(pwdPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnLogIn)
-                    .addComponent(btnExit))
-                .addGap(32, 32, 32))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(54, 54, 54)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnExit)
+                            .addComponent(btnLogIn)))
+                    .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 450));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 370));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -290,7 +285,6 @@ public class FrmLogIn extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel lblBookStore;
     private javax.swing.JLabel lblBrainTraining;
-    private javax.swing.JLabel lblImageLogin;
     private javax.swing.JLabel lblImgLogoLogIn;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblUser;

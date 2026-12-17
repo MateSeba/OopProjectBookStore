@@ -87,6 +87,7 @@ public class FrmMenuManagerDriver extends javax.swing.JFrame {
 
     public FrmMenuManagerDriver() {
         initComponents();
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListDrivers.setOpaque(false);
         tblDrivers.setModel(model);

@@ -20,6 +20,7 @@ public class FrmMenuManagerBook extends javax.swing.JFrame {
 
     public FrmMenuManagerBook() {
         initComponents();
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListBooks.setOpaque(false);
         tblBooks.setModel(model);

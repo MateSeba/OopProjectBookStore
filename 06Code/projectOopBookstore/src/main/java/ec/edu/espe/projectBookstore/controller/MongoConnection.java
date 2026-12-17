@@ -16,9 +16,7 @@ import java.util.Properties;
  */
 public class MongoConnection {
 
-    private static final String CONFIG_FILE = "config.properties";
-    private static final MongoClient client = MongoClients.create(loadUri());
-
+    private static final String CONFIG_FILE = System.getProperty("bookstore.config", "config.properties");    private static final MongoClient client = MongoClients.create(loadUri());
     private static String loadUri() {
         Properties props = new Properties();
         try (FileInputStream in = new FileInputStream(CONFIG_FILE)) {

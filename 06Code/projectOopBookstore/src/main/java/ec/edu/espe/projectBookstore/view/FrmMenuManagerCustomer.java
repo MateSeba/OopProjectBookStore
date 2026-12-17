@@ -26,6 +26,7 @@ public class FrmMenuManagerCustomer extends javax.swing.JFrame {
  
     public FrmMenuManagerCustomer() {
         initComponents();
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         tblCustomer.setModel(model);

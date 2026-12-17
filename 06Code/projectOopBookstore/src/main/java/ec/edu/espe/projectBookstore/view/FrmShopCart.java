@@ -27,6 +27,7 @@ public class FrmShopCart extends javax.swing.JFrame {
      */
     public FrmShopCart() {
         initComponents();
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         tblCart.setModel(model);
         tblCart.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);

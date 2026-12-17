@@ -91,6 +91,7 @@ public class FrmMenuManagerPublisher extends javax.swing.JFrame {
      */
     public FrmMenuManagerPublisher() {
         initComponents();
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListCategories.setOpaque(false);
         tblPublisher.setModel(model);

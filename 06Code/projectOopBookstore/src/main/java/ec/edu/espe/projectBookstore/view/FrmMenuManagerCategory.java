@@ -91,6 +91,7 @@ public class FrmMenuManagerCategory extends javax.swing.JFrame {
      */
     public FrmMenuManagerCategory() {
         initComponents();
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListCategories.setOpaque(false);
         tblCategory.setModel(model);
