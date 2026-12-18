@@ -23,6 +23,7 @@ public class FrmNotifications extends javax.swing.JFrame {
 
     public FrmNotifications() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         scrlNotifications.setOpaque(false);

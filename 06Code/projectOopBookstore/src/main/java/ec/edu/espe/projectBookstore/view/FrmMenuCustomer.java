@@ -3,6 +3,7 @@ package ec.edu.espe.projectBookstore.view;
 import ec.edu.espe.projectBookstore.controller.CartSession;
 import ec.edu.espe.projectBookstore.controller.NotificationService;
 import ec.edu.espe.projectBookstore.controller.UserLogin;
+import ec.edu.espe.projectBookstore.controller.WindowManager;
 /**
  *
  * @author Michael
@@ -15,6 +16,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
     public FrmMenuCustomer() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         refreshNotificationsMenu();
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -26,7 +28,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     }
     
     private void openNotifications() {
-        new FrmNotifications().setVisible(true);
+        WindowManager.open(FrmNotifications.class, FrmNotifications::new);
     }
 
     private void refreshNotificationsMenu() {
@@ -38,7 +40,7 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     }
     
     private void openReviews() {
-        new FrmReviews().setVisible(true);
+        WindowManager.open(FrmReviews.class, FrmReviews::new);
     }
 
     /**
@@ -145,29 +147,29 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void itmEditInformationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmEditInformationActionPerformed
-    new FrmMenuCustomerEditInformation().setVisible(true);
+        WindowManager.open(FrmMenuCustomerEditInformation.class, FrmMenuCustomerEditInformation::new);
     }//GEN-LAST:event_itmEditInformationActionPerformed
 
     private void itmLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmLogOutActionPerformed
         this.dispose();
         UserLogin.LogOut();
         CartSession.clear();
-        FrmLogIn frmLogin = new FrmLogIn();
-        frmLogin.setVisible(true);
+        for (java.awt.Window window : java.awt.Window.getWindows()) {
+            window.dispose();
+        }
+        new FrmLogIn().setVisible(true);
     }//GEN-LAST:event_itmLogOutActionPerformed
 
     private void itmAddCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmAddCartActionPerformed
-        FrmAddBooksCartShop frmAddBooksCartShop = new FrmAddBooksCartShop();
-        frmAddBooksCartShop.setVisible(true);
+        WindowManager.open(FrmAddBooksCartShop.class, FrmAddBooksCartShop::new);
     }//GEN-LAST:event_itmAddCartActionPerformed
 
     private void itmViewOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmViewOrderActionPerformed
-        new FrmViewOrders().setVisible(true);
+        WindowManager.open(FrmViewOrders.class, FrmViewOrders::new);
     }//GEN-LAST:event_itmViewOrderActionPerformed
 
     private void itmCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmCartActionPerformed
-    FrmShopCart frmShopCart = new FrmShopCart();
-    frmShopCart.setVisible(true);
+        WindowManager.open(FrmShopCart.class, FrmShopCart::new);
     }//GEN-LAST:event_itmCartActionPerformed
 
     private void itmViewNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmViewNotificationsActionPerformed

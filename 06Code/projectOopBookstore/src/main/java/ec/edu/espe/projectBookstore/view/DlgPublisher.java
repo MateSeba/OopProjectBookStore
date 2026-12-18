@@ -20,6 +20,7 @@ public class DlgPublisher extends javax.swing.JDialog {
     public DlgPublisher(java.awt.Frame parent, Publisher publisher, Runnable onSaved) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         this.publisher = publisher;
         this.onSaved = onSaved;
         setLocationRelativeTo(parent);

@@ -28,6 +28,7 @@ public class FrmManageOrders extends javax.swing.JFrame {
 
     public FrmManageOrders() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(

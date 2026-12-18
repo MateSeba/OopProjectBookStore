@@ -25,6 +25,7 @@ public class FrmReviews extends javax.swing.JFrame {
 
     public FrmReviews() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         cmbScore.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"1", "2", "3", "4", "5"}));

@@ -14,6 +14,7 @@ public class DlgEditAdminInfo extends javax.swing.JDialog {
     public DlgEditAdminInfo(java.awt.Frame parent) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         setTitle("Mi información");
         setLocationRelativeTo(parent);
         pwdPassword.setToolTipText("Déjala vacía para conservar la contraseña actual");

@@ -25,6 +25,7 @@ public class DlgAuthor extends javax.swing.JDialog {
     public DlgAuthor(java.awt.Frame parent, Author author, Runnable onSaved) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         this.author = author;
         this.onSaved = onSaved;
         setLocationRelativeTo(parent);

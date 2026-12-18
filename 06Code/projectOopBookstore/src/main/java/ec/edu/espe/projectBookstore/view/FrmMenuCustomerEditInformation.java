@@ -24,6 +24,7 @@ public class FrmMenuCustomerEditInformation extends javax.swing.JFrame {
      */
     public FrmMenuCustomerEditInformation() {
         initComponents();
+        setResizable(false);
        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         jButton2.addActionListener(e -> save());

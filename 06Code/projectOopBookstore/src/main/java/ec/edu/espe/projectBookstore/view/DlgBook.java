@@ -27,6 +27,7 @@ public class DlgBook extends javax.swing.JDialog {
     public DlgBook(java.awt.Frame parent, Book book, Runnable onSaved) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         this.book = book;
         this.onSaved = onSaved;
         setLocationRelativeTo(parent);

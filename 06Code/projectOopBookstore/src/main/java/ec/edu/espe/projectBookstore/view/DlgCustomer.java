@@ -19,6 +19,7 @@ public class DlgCustomer extends javax.swing.JDialog {
     public DlgCustomer(java.awt.Frame parent, Customer customer, Runnable onSaved) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         alignLabels();
         configureBirthDate();
         this.customer = customer;

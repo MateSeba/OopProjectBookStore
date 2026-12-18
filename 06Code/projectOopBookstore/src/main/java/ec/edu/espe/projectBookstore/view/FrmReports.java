@@ -27,6 +27,7 @@ public class FrmReports extends javax.swing.JFrame {
 
     public FrmReports(int initialTab) {
         initComponents();
+        setResizable(false);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         addTabs();
@@ -38,6 +39,10 @@ public class FrmReports extends javax.swing.JFrame {
         tabReports.addTab("Clientes", new PnlReport(new CustomerReportService()));
         tabReports.addTab("Libros", new PnlReport(new BookReportService()));
         tabReports.addTab("Reseñas", new PnlReport(new ReviewReportService()));
+    }
+    
+    public void selectTab(int index) {
+    tabReports.setSelectedIndex(index);
     }
 
     /**

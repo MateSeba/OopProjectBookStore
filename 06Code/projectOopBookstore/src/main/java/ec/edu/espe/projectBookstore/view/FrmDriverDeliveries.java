@@ -23,6 +23,7 @@ public class FrmDriverDeliveries extends javax.swing.JFrame {
 
     public FrmDriverDeliveries() {
         initComponents();
+        setResizable(false);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setupTable();

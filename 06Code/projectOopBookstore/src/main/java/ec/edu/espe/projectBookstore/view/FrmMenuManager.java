@@ -2,6 +2,7 @@ package ec.edu.espe.projectBookstore.view;
 
 import ec.edu.espe.projectBookstore.controller.AdminSession;
 import ec.edu.espe.projectBookstore.controller.UserLogin;
+import ec.edu.espe.projectBookstore.controller.WindowManager;
 /**
  *
  * @author Michael
@@ -15,6 +16,7 @@ public class FrmMenuManager extends javax.swing.JFrame {
      */
     public FrmMenuManager() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
     }
     
@@ -25,7 +27,10 @@ public class FrmMenuManager extends javax.swing.JFrame {
         closeAllWindows();
         new FrmLogIn().setVisible(true);
     }
-
+    private void openReports(int tab) {
+    FrmReports reports = WindowManager.open(FrmReports.class, () -> new FrmReports(tab));
+    reports.selectTab(tab);
+    }
     private void closeAllWindows() {
         for (java.awt.Window window : java.awt.Window.getWindows()) {
             window.dispose();
@@ -185,8 +190,7 @@ public class FrmMenuManager extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void itmAuthorsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmAuthorsActionPerformed
-        FrmMenuManagerAuthor frmMenuManagerAuthors = new FrmMenuManagerAuthor ();
-        frmMenuManagerAuthors.setVisible(true);
+        WindowManager.open(FrmMenuManagerAuthor.class, FrmMenuManagerAuthor::new);
     }//GEN-LAST:event_itmAuthorsActionPerformed
 
     private void itmPublisherActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmPublisherActionPerformed
@@ -202,28 +206,27 @@ public class FrmMenuManager extends javax.swing.JFrame {
         frmMenuManagerBooks.setVisible(true);    }//GEN-LAST:event_itmBooksActionPerformed
 
     private void actionEditCustomersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actionEditCustomersActionPerformed
-        FrmMenuManagerCustomer frmMenuManagerCustomers = new FrmMenuManagerCustomer();
-        frmMenuManagerCustomers.setVisible(true);   
+       WindowManager.open(FrmMenuManagerCustomer.class, FrmMenuManagerCustomer::new);
     }//GEN-LAST:event_actionEditCustomersActionPerformed
 
     private void itmCustomerReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmCustomerReportsActionPerformed
-        new FrmReports(FrmReports.TAB_CUSTOMERS).setVisible(true);
+        openReports(FrmReports.TAB_CUSTOMERS);
     }//GEN-LAST:event_itmCustomerReportsActionPerformed
 
     private void menuManageOrdersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuManageOrdersActionPerformed
-        new FrmManageOrders().setVisible(true);
+        WindowManager.open(FrmManageOrders.class, FrmManageOrders::new);
     }//GEN-LAST:event_menuManageOrdersActionPerformed
 
     private void itmBookReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmBookReportsActionPerformed
-        new FrmReports(FrmReports.TAB_BOOKS).setVisible(true);
+        openReports(FrmReports.TAB_BOOKS);
     }//GEN-LAST:event_itmBookReportsActionPerformed
-
+    
     private void itmLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmLogOutActionPerformed
         logOut();
     }//GEN-LAST:event_itmLogOutActionPerformed
 
     private void actionEditDriversActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actionEditDriversActionPerformed
-        new FrmMenuManagerDriver().setVisible(true);
+        WindowManager.open(FrmMenuManagerDriver.class, FrmMenuManagerDriver::new);
     }//GEN-LAST:event_actionEditDriversActionPerformed
 
     private void actionEditInformationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actionEditInformationActionPerformed
@@ -231,8 +234,7 @@ public class FrmMenuManager extends javax.swing.JFrame {
     }//GEN-LAST:event_actionEditInformationActionPerformed
 
     private void itmReviewReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmReviewReportsActionPerformed
-        new FrmReports(FrmReports.TAB_REVIEWS).setVisible(true);
-    }//GEN-LAST:event_itmReviewReportsActionPerformed
+        openReports(FrmReports.TAB_REVIEWS);    }//GEN-LAST:event_itmReviewReportsActionPerformed
 
     /**
      * @param args the command line arguments

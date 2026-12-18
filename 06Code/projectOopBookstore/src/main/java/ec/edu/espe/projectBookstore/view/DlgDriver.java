@@ -17,6 +17,7 @@ public class DlgDriver extends javax.swing.JDialog {
     public DlgDriver(java.awt.Frame parent, Document driver, Runnable onSaved) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(
             DriverService.STATUSES.toArray(new String[0])));
         this.driver = driver;

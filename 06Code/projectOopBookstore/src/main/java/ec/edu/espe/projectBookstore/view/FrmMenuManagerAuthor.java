@@ -91,6 +91,7 @@ private void showInfo(String message) { JOptionPane.showMessageDialog(this, mess
      */
     public FrmMenuManagerAuthor() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListAuthors.setOpaque(false);

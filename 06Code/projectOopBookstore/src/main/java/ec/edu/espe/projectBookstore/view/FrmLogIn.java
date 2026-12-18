@@ -52,6 +52,7 @@ public class FrmLogIn extends javax.swing.JFrame {
      */
     public FrmLogIn() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         getRootPane().setDefaultButton(null);
         txtUserName.addActionListener(e -> {

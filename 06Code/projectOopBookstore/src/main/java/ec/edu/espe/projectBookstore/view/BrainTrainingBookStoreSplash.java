@@ -22,6 +22,7 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
 
     public BrainTrainingBookStoreSplash() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         createProgressBar();
         startLoading();

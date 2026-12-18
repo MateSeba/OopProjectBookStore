@@ -26,6 +26,7 @@ public class FrmViewOrders extends javax.swing.JFrame {
 
     public FrmViewOrders() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);

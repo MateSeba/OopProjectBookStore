@@ -17,6 +17,7 @@ public class DlgCategory extends javax.swing.JDialog {
     public DlgCategory(java.awt.Frame parent, Category category, Runnable onSaved) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         this.category = category;
         this.onSaved = onSaved;
         setLocationRelativeTo(parent);

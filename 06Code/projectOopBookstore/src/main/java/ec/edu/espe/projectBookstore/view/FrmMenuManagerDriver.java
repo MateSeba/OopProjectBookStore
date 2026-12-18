@@ -87,6 +87,7 @@ public class FrmMenuManagerDriver extends javax.swing.JFrame {
 
     public FrmMenuManagerDriver() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         scrllListDrivers.setOpaque(false);
@@ -229,7 +230,7 @@ public class FrmMenuManagerDriver extends javax.swing.JFrame {
 
         txtNameOfList.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
         txtNameOfList.setForeground(new java.awt.Color(255, 255, 255));
-        txtNameOfList.setText("LISTA DE AUTORES");
+        txtNameOfList.setText("LISTA DE REPARTIDORES");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -237,8 +238,8 @@ public class FrmMenuManagerDriver extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(53, 53, 53)
-                .addComponent(txtNameOfList, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(749, Short.MAX_VALUE))
+                .addComponent(txtNameOfList, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(727, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

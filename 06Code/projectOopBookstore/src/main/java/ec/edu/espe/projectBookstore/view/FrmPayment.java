@@ -23,6 +23,7 @@ public class FrmPayment extends javax.swing.JFrame {
     public FrmPayment(PricingService.PriceBreakdown breakdown) {
         this.breakdown = breakdown;
         initComponents();
+        setResizable(false);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         
