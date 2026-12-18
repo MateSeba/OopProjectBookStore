@@ -5,6 +5,7 @@
 package ec.edu.espe.projectBookstore.view;
 
 import ec.edu.espe.projectBookstore.controller.DriverSession;
+import ec.edu.espe.projectBookstore.controller.WindowManager;
 /**
  *
  * @author Michael
@@ -18,6 +19,7 @@ public class FrmMenuDriver extends javax.swing.JFrame {
      */
     public FrmMenuDriver() {
         initComponents();
+        setResizable(false);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
     }
@@ -104,7 +106,7 @@ public class FrmMenuDriver extends javax.swing.JFrame {
     }//GEN-LAST:event_itmLogOutCustomerActionPerformed
 
     private void menuMyOrdersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuMyOrdersActionPerformed
-        new FrmDriverDeliveries().setVisible(true);
+        WindowManager.open(FrmDriverDeliveries.class, FrmDriverDeliveries::new);
     }//GEN-LAST:event_menuMyOrdersActionPerformed
 
     /**
