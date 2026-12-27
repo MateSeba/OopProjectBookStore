@@ -26,8 +26,10 @@ public class FrmMenuDriver extends javax.swing.JFrame {
     
     private void logOut() {
         DriverSession.clear();
+        for (java.awt.Window window : java.awt.Window.getWindows()) {
+            window.dispose();
+        }
         new FrmLogIn().setVisible(true);
-        dispose();
     }
 
     /**
@@ -45,7 +47,7 @@ public class FrmMenuDriver extends javax.swing.JFrame {
         itmEditInformation = new javax.swing.JMenuItem();
         itmLogOutCustomer = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
-        menuMyOrders = new javax.swing.JCheckBoxMenuItem();
+        menuMyOrders = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -74,7 +76,6 @@ public class FrmMenuDriver extends javax.swing.JFrame {
 
         jMenu1.setText("Pedidos");
 
-        menuMyOrders.setSelected(true);
         menuMyOrders.setText("Mis pedidos");
         menuMyOrders.addActionListener(this::menuMyOrdersActionPerformed);
         jMenu1.add(menuMyOrders);
@@ -141,6 +142,6 @@ public class FrmMenuDriver extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JCheckBoxMenuItem menuMyOrders;
+    private javax.swing.JMenuItem menuMyOrders;
     // End of variables declaration//GEN-END:variables
 }

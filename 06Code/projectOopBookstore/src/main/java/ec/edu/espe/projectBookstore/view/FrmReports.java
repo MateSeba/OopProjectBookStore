@@ -32,6 +32,17 @@ public class FrmReports extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         addTabs();
         tabReports.setSelectedIndex(initialTab);
+        addBackButton();
+    }
+
+    private void addBackButton() {
+        javax.swing.JButton btnBack = new javax.swing.JButton("Volver");
+        btnBack.addActionListener(e -> dispose());
+        javax.swing.JMenuBar bar = new javax.swing.JMenuBar();
+        bar.add(btnBack);
+        setJMenuBar(bar);
+        pack();
+        setLocationRelativeTo(null);
     }
 
     private void addTabs() {

@@ -162,7 +162,7 @@ public class FrmMenuManagerDriver extends javax.swing.JFrame {
         btnDelete.setText("Eliminar");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
-        txtSearch.setToolTipText("Busca por id, nombre o nacionalidad");
+        txtSearch.setToolTipText("Busca por id, nombre, placa, telefono o estado");
         txtSearch.addActionListener(this::txtSearchActionPerformed);
 
         btnSearch.setBackground(new java.awt.Color(0, 0, 153));

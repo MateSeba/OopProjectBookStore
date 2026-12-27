@@ -40,7 +40,7 @@ public class FrmManageOrders extends javax.swing.JFrame {
     
     private void setupTables() {
         orderModel = new DefaultTableModel(
-                new Object[]{"Orden #", "Cliente", "Fecha", "Total", "Stado"}, 0) {
+                new Object[]{"Orden #", "Cliente", "Fecha", "Total", "Estado"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;

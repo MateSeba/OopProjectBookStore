@@ -78,7 +78,7 @@ public class FrmMenuManagerPublisher extends javax.swing.JFrame {
         }
         loadTable(publisherService.search(text));
         if (model.getRowCount() == 0) {
-            showInfo("No se encontraron autores con ese texto.");
+            showInfo("No se encontraron editoriales con ese texto.");
         }
     }
 

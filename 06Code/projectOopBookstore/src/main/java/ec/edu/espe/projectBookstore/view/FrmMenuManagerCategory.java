@@ -78,7 +78,7 @@ public class FrmMenuManagerCategory extends javax.swing.JFrame {
         }
         loadTable(categoryService.search(text));
         if (model.getRowCount() == 0) {
-            showInfo("No se encontraron autores con ese texto.");
+            showInfo("No se encontraron géneros con ese texto.");
         }
     }
 

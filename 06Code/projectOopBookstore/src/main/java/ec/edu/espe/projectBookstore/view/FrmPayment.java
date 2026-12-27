@@ -26,6 +26,7 @@ public class FrmPayment extends javax.swing.JFrame {
         setResizable(false);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+        jButton1.addActionListener(e -> dispose());
         
         cmbMethod.setModel(new javax.swing.DefaultComboBoxModel<>(
             OrderService.PAYMENT_METHODS.toArray(new String[0])));

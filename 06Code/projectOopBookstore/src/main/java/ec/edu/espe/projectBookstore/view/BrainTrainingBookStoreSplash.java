@@ -79,6 +79,7 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         lblImageSplash = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         txtVersión = new javax.swing.JLabel();
+        btnSkip = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -102,11 +103,6 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         jPanel1.add(txtBookStore, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 320, 310, 80));
 
         lblImageSplash.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ec/edu/espe/projectBookstore/view/IconsAndImages/Splash.gif"))); // NOI18N
-        lblImageSplash.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                lblImageSplashMouseClicked(evt);
-            }
-        });
         jPanel1.add(lblImageSplash, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 450, 480));
 
         jPanel2.setBackground(new java.awt.Color(44, 42, 80));
@@ -130,6 +126,17 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         txtVersión.setText("Versión 0.9");
         jPanel1.add(txtVersión, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 20, -1, -1));
 
+        btnSkip.setBackground(new java.awt.Color(44, 42, 80));
+        btnSkip.setFont(new java.awt.Font("Serif", 1, 14)); // NOI18N
+        btnSkip.setForeground(new java.awt.Color(255, 255, 255));
+        btnSkip.setText("Saltar");
+        btnSkip.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSkipActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnSkip, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 430, 110, 35));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -144,9 +151,9 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void lblImageSplashMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblImageSplashMouseClicked
+    private void btnSkipActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSkipActionPerformed
         openLogin();
-    }//GEN-LAST:event_lblImageSplashMouseClicked
+    }//GEN-LAST:event_btnSkipActionPerformed
 
     /**
      * @param args the command line arguments
@@ -174,6 +181,7 @@ public class BrainTrainingBookStoreSplash extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSkip;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lblImageSplash;

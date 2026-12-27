@@ -39,7 +39,7 @@ public class DlgCustomer extends javax.swing.JDialog {
     
         private void alignLabels() {
         lblPassword.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        pwdPassword.setToolTipText("Déjalo vacío para mantener la contraseña actual");
+        pwdPassword.setToolTipText(null);
     }
 
     private boolean isNew() {
@@ -48,6 +48,8 @@ public class DlgCustomer extends javax.swing.JDialog {
  
     private void applyMode() {
         setTitle(isNew() ? "Nuevo cliente" : "Editar cliente");
+        pwdPassword.setToolTipText(isNew() ? "Ingresa una contraseña para el cliente"
+                : "Déjalo vacío para mantener la contraseña actual");
         lblEditInformation.setText(isNew() ? "REGISTRAR CLIENTE" : "EDITAR INFORMACIÓN");
         btnSave.setText(isNew() ? "Guardar" : "Actualizar");
         lblPassword.setText(isNew() ? "Contraseña:" : "Nueva contraseña:");

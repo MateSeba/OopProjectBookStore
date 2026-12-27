@@ -63,9 +63,9 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
         jMenu2 = new javax.swing.JMenu();
         itmViewOrder = new javax.swing.JMenuItem();
         menuNotifications = new javax.swing.JMenu();
-        itmViewNotifications = new javax.swing.JCheckBoxMenuItem();
+        itmViewNotifications = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
-        itmReviews = new javax.swing.JCheckBoxMenuItem();
+        itmReviews = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -114,7 +114,6 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
         menuNotifications.setText("Notificaciones");
 
-        itmViewNotifications.setSelected(true);
         itmViewNotifications.setText("Ver notificaciones");
         itmViewNotifications.addActionListener(this::itmViewNotificationsActionPerformed);
         menuNotifications.add(itmViewNotifications);
@@ -123,7 +122,6 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
 
         jMenu3.setText("Reseñas");
 
-        itmReviews.setSelected(true);
         itmReviews.setText("Reseñar mis libros");
         itmReviews.addActionListener(this::itmReviewsActionPerformed);
         jMenu3.add(itmReviews);
@@ -210,8 +208,8 @@ public class FrmMenuCustomer extends javax.swing.JFrame {
     private javax.swing.JMenuItem itmCart;
     private javax.swing.JMenuItem itmEditInformation;
     private javax.swing.JMenuItem itmLogOut;
-    private javax.swing.JCheckBoxMenuItem itmReviews;
-    private javax.swing.JCheckBoxMenuItem itmViewNotifications;
+    private javax.swing.JMenuItem itmReviews;
+    private javax.swing.JMenuItem itmViewNotifications;
     private javax.swing.JMenuItem itmViewOrder;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;

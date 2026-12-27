@@ -26,6 +26,7 @@ public class FrmMenuManagerCustomer extends javax.swing.JFrame {
  
     public FrmMenuManagerCustomer() {
         initComponents();
+        setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);

@@ -49,15 +49,15 @@ public class FrmMenuManager extends javax.swing.JFrame {
         jMenuBar2 = new javax.swing.JMenuBar();
         jMenu3 = new javax.swing.JMenu();
         jMenu4 = new javax.swing.JMenu();
-        jCheckBoxMenuItem1 = new javax.swing.JCheckBoxMenuItem();
+        jCheckBoxMenuItem1 = new javax.swing.JMenuItem();
         jPanel1 = new PanelImage("/ec/edu/espe/projectBookstore/view/IconsAndImages/Img_AdminBackground.png");
         jMenuBar1 = new javax.swing.JMenuBar();
         menuUser = new javax.swing.JMenu();
-        itmLogOut = new javax.swing.JCheckBoxMenuItem();
-        actionEditInformation = new javax.swing.JCheckBoxMenuItem();
+        itmLogOut = new javax.swing.JMenuItem();
+        actionEditInformation = new javax.swing.JMenuItem();
         menuUsers = new javax.swing.JMenu();
-        actionEditCustomers = new javax.swing.JCheckBoxMenuItem();
-        actionEditDrivers = new javax.swing.JCheckBoxMenuItem();
+        actionEditCustomers = new javax.swing.JMenuItem();
+        actionEditDrivers = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
         itmAuthors = new javax.swing.JMenuItem();
         itmPublisher = new javax.swing.JMenuItem();
@@ -65,11 +65,11 @@ public class FrmMenuManager extends javax.swing.JFrame {
         jMenu2 = new javax.swing.JMenu();
         itmBooks = new javax.swing.JMenuItem();
         menuReportes = new javax.swing.JMenu();
-        itmCustomerReports = new javax.swing.JCheckBoxMenuItem();
-        itmBookReports = new javax.swing.JCheckBoxMenuItem();
-        itmReviewReports = new javax.swing.JCheckBoxMenuItem();
+        itmCustomerReports = new javax.swing.JMenuItem();
+        itmBookReports = new javax.swing.JMenuItem();
+        itmReviewReports = new javax.swing.JMenuItem();
         menuSales = new javax.swing.JMenu();
-        menuManageOrders = new javax.swing.JCheckBoxMenuItem();
+        menuManageOrders = new javax.swing.JMenuItem();
 
         jMenu3.setText("File");
         jMenuBar2.add(jMenu3);
@@ -77,7 +77,6 @@ public class FrmMenuManager extends javax.swing.JFrame {
         jMenu4.setText("Edit");
         jMenuBar2.add(jMenu4);
 
-        jCheckBoxMenuItem1.setSelected(true);
         jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -95,7 +94,6 @@ public class FrmMenuManager extends javax.swing.JFrame {
 
         menuUser.setText("Perfil");
 
-        itmLogOut.setSelected(true);
         itmLogOut.setText("Cerrar sesión");
         itmLogOut.addActionListener(this::itmLogOutActionPerformed);
         menuUser.add(itmLogOut);
@@ -147,17 +145,14 @@ public class FrmMenuManager extends javax.swing.JFrame {
 
         menuReportes.setText("Reportes");
 
-        itmCustomerReports.setSelected(true);
         itmCustomerReports.setText("Reportes de Cliente");
         itmCustomerReports.addActionListener(this::itmCustomerReportsActionPerformed);
         menuReportes.add(itmCustomerReports);
 
-        itmBookReports.setSelected(true);
         itmBookReports.setText("Reportes de Libros");
         itmBookReports.addActionListener(this::itmBookReportsActionPerformed);
         menuReportes.add(itmBookReports);
 
-        itmReviewReports.setSelected(true);
         itmReviewReports.setText("Reporte de Reseñas");
         itmReviewReports.addActionListener(this::itmReviewReportsActionPerformed);
         menuReportes.add(itmReviewReports);
@@ -166,7 +161,6 @@ public class FrmMenuManager extends javax.swing.JFrame {
 
         menuSales.setText("Ventas");
 
-        menuManageOrders.setSelected(true);
         menuManageOrders.setText("Gestionar Pedidos");
         menuManageOrders.addActionListener(this::menuManageOrdersActionPerformed);
         menuSales.add(menuManageOrders);
@@ -194,16 +188,16 @@ public class FrmMenuManager extends javax.swing.JFrame {
     }//GEN-LAST:event_itmAuthorsActionPerformed
 
     private void itmPublisherActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmPublisherActionPerformed
-        FrmMenuManagerPublisher frmMenuManagerPublisher = new FrmMenuManagerPublisher ();
-        frmMenuManagerPublisher.setVisible(true);    }//GEN-LAST:event_itmPublisherActionPerformed
+        WindowManager.open(FrmMenuManagerPublisher.class, FrmMenuManagerPublisher::new);
+    }//GEN-LAST:event_itmPublisherActionPerformed
 
     private void itmCategoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmCategoryActionPerformed
-        FrmMenuManagerCategory frmMenuManagerCategory = new FrmMenuManagerCategory ();
-        frmMenuManagerCategory.setVisible(true);          }//GEN-LAST:event_itmCategoryActionPerformed
+        WindowManager.open(FrmMenuManagerCategory.class, FrmMenuManagerCategory::new);
+    }//GEN-LAST:event_itmCategoryActionPerformed
 
     private void itmBooksActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmBooksActionPerformed
-        FrmMenuManagerBook frmMenuManagerBooks = new FrmMenuManagerBook ();
-        frmMenuManagerBooks.setVisible(true);    }//GEN-LAST:event_itmBooksActionPerformed
+        WindowManager.open(FrmMenuManagerBook.class, FrmMenuManagerBook::new);
+    }//GEN-LAST:event_itmBooksActionPerformed
 
     private void actionEditCustomersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actionEditCustomersActionPerformed
        WindowManager.open(FrmMenuManagerCustomer.class, FrmMenuManagerCustomer::new);
@@ -262,18 +256,18 @@ public class FrmMenuManager extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JCheckBoxMenuItem actionEditCustomers;
-    private javax.swing.JCheckBoxMenuItem actionEditDrivers;
-    private javax.swing.JCheckBoxMenuItem actionEditInformation;
+    private javax.swing.JMenuItem actionEditCustomers;
+    private javax.swing.JMenuItem actionEditDrivers;
+    private javax.swing.JMenuItem actionEditInformation;
     private javax.swing.JMenuItem itmAuthors;
-    private javax.swing.JCheckBoxMenuItem itmBookReports;
+    private javax.swing.JMenuItem itmBookReports;
     private javax.swing.JMenuItem itmBooks;
     private javax.swing.JMenuItem itmCategory;
-    private javax.swing.JCheckBoxMenuItem itmCustomerReports;
-    private javax.swing.JCheckBoxMenuItem itmLogOut;
+    private javax.swing.JMenuItem itmCustomerReports;
+    private javax.swing.JMenuItem itmLogOut;
     private javax.swing.JMenuItem itmPublisher;
-    private javax.swing.JCheckBoxMenuItem itmReviewReports;
-    private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem1;
+    private javax.swing.JMenuItem itmReviewReports;
+    private javax.swing.JMenuItem jCheckBoxMenuItem1;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
@@ -281,7 +275,7 @@ public class FrmMenuManager extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuBar jMenuBar2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JCheckBoxMenuItem menuManageOrders;
+    private javax.swing.JMenuItem menuManageOrders;
     private javax.swing.JMenu menuReportes;
     private javax.swing.JMenu menuSales;
     private javax.swing.JMenu menuUser;

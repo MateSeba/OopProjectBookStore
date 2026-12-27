@@ -23,6 +23,8 @@ public class WindowManager {
             current.requestFocus();
             return type.cast(current);
         }
+        OPEN.values().forEach(JFrame::dispose);
+        OPEN.clear();
         T created = factory.get();
         OPEN.put(type, created);
         created.setVisible(true);

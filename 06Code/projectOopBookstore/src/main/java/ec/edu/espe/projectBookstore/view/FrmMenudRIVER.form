@@ -32,9 +32,8 @@
             <Property name="text" type="java.lang.String" value="Pedidos"/>
           </Properties>
           <SubComponents>
-            <MenuItem class="javax.swing.JCheckBoxMenuItem" name="menuMyOrders">
+            <MenuItem class="javax.swing.JMenuItem" name="menuMyOrders">
               <Properties>
-                <Property name="selected" type="boolean" value="true"/>
                 <Property name="text" type="java.lang.String" value="Mis pedidos"/>
               </Properties>
               <Events>

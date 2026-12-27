@@ -70,9 +70,8 @@
             <Property name="text" type="java.lang.String" value="Notificaciones"/>
           </Properties>
           <SubComponents>
-            <MenuItem class="javax.swing.JCheckBoxMenuItem" name="itmViewNotifications">
+            <MenuItem class="javax.swing.JMenuItem" name="itmViewNotifications">
               <Properties>
-                <Property name="selected" type="boolean" value="true"/>
                 <Property name="text" type="java.lang.String" value="Ver notificaciones"/>
               </Properties>
               <Events>
@@ -86,9 +85,8 @@
             <Property name="text" type="java.lang.String" value="Rese&#xf1;as"/>
           </Properties>
           <SubComponents>
-            <MenuItem class="javax.swing.JCheckBoxMenuItem" name="itmReviews">
+            <MenuItem class="javax.swing.JMenuItem" name="itmReviews">
               <Properties>
-                <Property name="selected" type="boolean" value="true"/>
                 <Property name="text" type="java.lang.String" value="Rese&#xf1;ar mis libros"/>
               </Properties>
               <Events>
