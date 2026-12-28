@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import org.bson.Document;
+import org.bson.conversions.Bson;
 
 /**
  *
@@ -94,7 +95,7 @@ public class BookService {
         books.insertOne(toDocument(book));
     }
 
-    public void update(Book book) {
+    public void update(Book book, int originalStock) {
         validate(book);
         MongoCollection<Document> books = collection();
         if (books.countDocuments(Filters.and(
@@ -102,14 +103,28 @@ public class BookService {
                 Filters.ne("id", book.getId()))) > 0) {
             throw new IllegalArgumentException("Otro libro ya usa ese ISBN.");
         }
-        long found = books.replaceOne(Filters.eq("id", book.getId()), toDocument(book))
-                .getMatchedCount();
-        if (found == 0) {
-            throw new IllegalArgumentException("El libro no existe.");
+        Document fields = toDocument(book);
+        fields.remove("id");
+        Bson filter = Filters.eq("id", book.getId());
+        if (book.getStock() == originalStock) {
+            fields.remove("stock");  
+        } else {
+            filter = Filters.and(filter, Filters.eq("stock", originalStock));
+        }
+        if (books.updateOne(filter, new Document("$set", fields)).getMatchedCount() == 0) {
+            throw new IllegalArgumentException(
+                    "El libro no existe o su stock cambió. Cierra y vuelve a abrirlo.");
         }
     }
 
     public void delete(int id) {
+        long active = table("Orders").countDocuments(Filters.and(
+                Filters.eq("details.bookId", id),
+                Filters.in("status", "Confirmado", "Asignado", "En camino", "Fallido")));
+        if (active > 0) {
+            throw new IllegalArgumentException(
+                    "No se puede eliminar: el libro está en " + active + " pedido(s) activo(s).");
+        }
         if (collection().deleteOne(Filters.eq("id", id)).getDeletedCount() == 0) {
             throw new IllegalArgumentException("El libro no existe.");
         }
@@ -193,8 +208,8 @@ public class BookService {
         if (book.getIsbn() == null || book.getIsbn().isBlank()) {
             throw new IllegalArgumentException("El ISBN no puede estar vacío.");
         }
-        if (book.getPrice() < 0) {
-            throw new IllegalArgumentException("El precio no puede ser negativo.");
+        if (book.getPrice() <= 0) {
+            throw new IllegalArgumentException("El precio debe ser mayor que 0.");
         }
         if (book.getStock() < 0) {
             throw new IllegalArgumentException("El stock no puede ser negativo.");

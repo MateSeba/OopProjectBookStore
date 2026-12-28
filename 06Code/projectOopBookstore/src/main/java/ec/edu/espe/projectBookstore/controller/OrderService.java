@@ -67,7 +67,21 @@ public class OrderService {
         return result;
     }
 
+    private static final Map<String, List<String>> TRANSITIONS = Map.of(
+            "Confirmado", List.of("Asignado", "Cancelado"),
+            "Asignado", List.of("En camino", "Cancelado"),
+            "En camino", List.of("Entregado", "Fallido", "Cancelado"),
+            "Fallido", List.of("Asignado", "Cancelado"));
+
     public void updateStatus(int orderId, String newStatus) {
+        if (!"Cancelado".equals(newStatus)) {
+            throw new IllegalArgumentException("El administrador solo puede cancelar. "
+                    + "Para marcar Asignado usa la asignación de repartidor.");
+        }
+        changeStatus(orderId, newStatus);
+    }
+
+    void changeStatus(int orderId, String newStatus) {
         if (!STATUSES.contains(newStatus)) {
             throw new IllegalArgumentException("Estado no válido.");
         }
@@ -76,13 +90,15 @@ public class OrderService {
             throw new IllegalArgumentException("El pedido no existe.");
         }
         String current = order.getString("status");
-        if ("Cancelado".equals(current)) {
-            throw new IllegalArgumentException("Un pedido cancelado no se puede modificar.");
+        if (!TRANSITIONS.getOrDefault(current, List.of()).contains(newStatus)) {
+            throw new IllegalArgumentException(
+                    "No se puede cambiar un pedido de " + current + " a " + newStatus + ".");
         }
-        if ("Entregado".equals(current) && "Cancelado".equals(newStatus)) {
-            throw new IllegalArgumentException("Un pedido entregado no se puede cancelar.");
+        if (collection().updateOne(
+                Filters.and(Filters.eq("id", orderId), Filters.eq("status", current)),
+                Updates.set("status", newStatus)).getModifiedCount() == 0) {
+            throw new IllegalArgumentException("El pedido cambió. Actualiza la lista e intenta de nuevo.");
         }
-        collection().updateOne(Filters.eq("id", orderId), Updates.set("status", newStatus));
         if ("Cancelado".equals(newStatus)) {
             restoreStockOf(order);
             closeRelatedRecords(orderId);
@@ -92,6 +108,17 @@ public class OrderService {
         }
         notifications.create(((Number) order.get("customerId")).intValue(),
                 statusMessage(orderId, newStatus));
+    }
+
+    public void refreshPrices(ShoppingCart cart) {
+        for (OrderDetail item : cart.getItems()) {
+            Book book = bookService.findById(item.getBook().getId());
+            if (book == null) {
+                throw new IllegalArgumentException(
+                        "Ya no está disponible: " + item.getBook().getTitle());
+            }
+            item.setUnitPrice(book.getPrice());
+        }
     }
 
     public List<Object[]> detailRows(Document order) {

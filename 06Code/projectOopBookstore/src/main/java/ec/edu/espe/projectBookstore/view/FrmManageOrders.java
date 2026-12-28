@@ -32,7 +32,7 @@ public class FrmManageOrders extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(
-                OrderService.STATUSES.toArray(new String[0])));
+                new String[]{"Cancelado"}));
         setupTables();
         loadOrders("");
         loadDrivers();

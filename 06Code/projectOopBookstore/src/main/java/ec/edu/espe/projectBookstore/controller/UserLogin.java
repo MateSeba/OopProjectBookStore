@@ -4,9 +4,8 @@
  */
 package ec.edu.espe.projectBookstore.controller;
 
-/**S
- *
- * @author Michael
+/**
+ * @author Mateo Dominguez, Brain Training, @ESPE
  */
 public class UserLogin {
     private static String idUser;

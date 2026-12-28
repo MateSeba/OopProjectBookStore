@@ -34,9 +34,7 @@ public class DriverService {
 
     public void create(String name, String plate, String phone, String status, String password) {
         validate(name, plate, phone, status);
-        if (password == null || password.isEmpty()) {
-            throw new IllegalArgumentException("La contraseña no puede estar vacía.");
-        }
+        CustomerValidator.checkPassword(password);
         checkNameFree(name, -1);
         MongoCollection<Document> drivers = collection();
         drivers.insertOne(new Document("id", nextId(drivers))
@@ -54,6 +52,9 @@ public class DriverService {
             throw new IllegalArgumentException("El repartidor no existe.");
         }
         checkNameFree(name, id);
+        if (password != null && !password.isEmpty()) {
+            CustomerValidator.checkPassword(password);
+        }
         String storedPassword = (password == null || password.isEmpty())
                 ? current.getString("password")
                 : PasswordCipher.encrypt(password);
@@ -98,16 +99,7 @@ public class DriverService {
     }
 
     private void checkNameFree(String name, int ownId) {
-        for (String collectionName : new String[]{"Admins", "Customers", "Drivers"}) {
-            Document found = MongoConnection.getDataBase().getCollection(collectionName)
-                    .find(Filters.eq("name", name)).first();
-            boolean isSelf = "Drivers".equals(collectionName) && found != null
-                    && found.get("id") instanceof Number
-                    && ((Number) found.get("id")).intValue() == ownId;
-            if (found != null && !isSelf) {
-                throw new IllegalArgumentException("Ya existe un usuario con ese nombre.");
-            }
-        }
+        UserNames.checkFree(name, COLLECTION, "id", ownId);
     }
     
     public Document findLogged() {

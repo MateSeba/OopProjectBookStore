@@ -16,7 +16,7 @@ import javax.swing.JOptionPane;
 public class FrmPayment extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPayment.class.getName());
-    private final PricingService.PriceBreakdown breakdown;
+    private PricingService.PriceBreakdown breakdown;
         /**
      * Creates new form FrmPayment
      */
@@ -31,11 +31,26 @@ public class FrmPayment extends javax.swing.JFrame {
         cmbMethod.setModel(new javax.swing.DefaultComboBoxModel<>(
             OrderService.PAYMENT_METHODS.toArray(new String[0])));
 
+        showBreakdown();
+    }
+
+    private void showBreakdown() {
         lblSubtotal.setText(String.format("$ %.2f", breakdown.subtotal()));
         lblDiscount.setText(String.format("-$ %.2f", breakdown.discount()));
         lblIva.setText(String.format("$ %.2f", breakdown.iva()));
         lblTotal.setText(String.format("$ %.2f", breakdown.total()));
         lblShipping.setText(String.format("$ %.2f", breakdown.shipping()));
+    }
+
+    /** @return true if the total on screen was outdated (and now shows the new one). */
+    private boolean totalChanged(OrderService orders) {
+        orders.refreshPrices(CartSession.get());
+        PricingService.PriceBreakdown latest
+                = new PricingService().calculate(CartSession.get().getItems());
+        boolean changed = latest.total().compareTo(breakdown.total()) != 0;
+        breakdown = latest;
+        showBreakdown();
+        return changed;
     }
 
     /**
@@ -219,7 +234,12 @@ public class FrmPayment extends javax.swing.JFrame {
 
     private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
             try {
-        int orderId = new OrderService()
+        OrderService orders = new OrderService();
+        if (!CartSession.get().getItems().isEmpty() && totalChanged(orders)) {
+            JOptionPane.showMessageDialog(this, "El total cambió. Revísalo y confirma de nuevo.");
+            return;
+        }
+        int orderId = orders
                 .placeOrder(CartSession.get(), (String) cmbMethod.getSelectedItem());
         CartSession.clear();
         JOptionPane.showMessageDialog(this, "Pedido #" + orderId + " registrado.");

@@ -49,7 +49,6 @@ public final class CustomerValidator {
             errors.add("El correo no es válido.");
         }
 
-        // The phone is optional, but if it is written it must have 10 digits starting with 0.
         String phone = customer.getPhone() == null ? "" : customer.getPhone().trim();
         if (!phone.isEmpty() && !PHONE.matcher(phone).matches()) {
             errors.add("El teléfono debe tener 10 dígitos y empezar con 0 (ej. 0991112233).");
@@ -79,6 +78,13 @@ public final class CustomerValidator {
             errors.add("La contraseña debe tener mínimo " + MIN_PASSWORD + " caracteres, con letras y números.");
         }
         return errors;
+    }
+
+    static void checkPassword(String password) {
+        if (!strongPassword(password)) {
+            throw new IllegalArgumentException("La contraseña debe tener mínimo " + MIN_PASSWORD
+                    + " caracteres, con letras y números.");
+        }
     }
 
     private static boolean strongPassword(String password) {

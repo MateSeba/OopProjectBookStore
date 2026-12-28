@@ -21,14 +21,16 @@ public class DlgBook extends javax.swing.JDialog {
      * Creates new form DlgAuthor
      */
     private final BookService bookService = new BookService();
-    private final Book book;          // null = libro nuevo
+    private final Book book; 
     private final Runnable onSaved;
+    private final int originalStock;
 
     public DlgBook(java.awt.Frame parent, Book book, Runnable onSaved) {
         super(parent, true);
         initComponents();
         setResizable(false);
         this.book = book;
+        this.originalStock = book == null ? 0 : book.getStock();
         this.onSaved = onSaved;
         setLocationRelativeTo(parent);
         setTitle(book == null ? "Nuevo libro" : "Editar libro");
@@ -348,7 +350,7 @@ public class DlgBook extends javax.swing.JDialog {
 
     private void persist(Book target) {
         if (isNew()) bookService.create(target);
-        else         bookService.update(target);
+        else         bookService.update(target, originalStock);
     }
 
     private boolean isNew() { return book == null; }

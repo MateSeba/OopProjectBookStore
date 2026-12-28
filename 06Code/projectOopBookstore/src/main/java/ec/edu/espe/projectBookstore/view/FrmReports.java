@@ -7,6 +7,7 @@ package ec.edu.espe.projectBookstore.view;
 import ec.edu.espe.projectBookstore.controller.BookReportService;
 import ec.edu.espe.projectBookstore.controller.CustomerReportService;
 import ec.edu.espe.projectBookstore.controller.ReviewReportService;
+import ec.edu.espe.projectBookstore.controller.SalesReportService;
 
 /**
  *
@@ -20,6 +21,7 @@ public class FrmReports extends javax.swing.JFrame {
     public static final int TAB_CUSTOMERS = 0;
     public static final int TAB_BOOKS = 1;
     public static final int TAB_REVIEWS = 2;
+    public static final int TAB_SALES = 3;
 
     public FrmReports() {
         this(TAB_CUSTOMERS);
@@ -50,6 +52,7 @@ public class FrmReports extends javax.swing.JFrame {
         tabReports.addTab("Clientes", new PnlReport(new CustomerReportService()));
         tabReports.addTab("Libros", new PnlReport(new BookReportService()));
         tabReports.addTab("Reseñas", new PnlReport(new ReviewReportService()));
+        tabReports.addTab("Ventas", new PnlReport(new SalesReportService()));
     }
     
     public void selectTab(int index) {

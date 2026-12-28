@@ -29,6 +29,9 @@ public class AdminService {
             throw new IllegalArgumentException("El correo no es válido.");
         }
         checkNameFree(name);
+        if (password != null && !password.isEmpty()) {
+            CustomerValidator.checkPassword(password);
+        }
 
         List<Bson> changes = new ArrayList<>();
         changes.add(Updates.set("name", name));
@@ -44,15 +47,7 @@ public class AdminService {
     }
 
     private void checkNameFree(String name) {
-        for (String collectionName : new String[]{"Admins", "Customers", "Drivers"}) {
-            Document found = MongoConnection.getDataBase().getCollection(collectionName)
-                    .find(Filters.eq("name", name)).first();
-            boolean isSelf = "Admins".equals(collectionName) && found != null
-                    && AdminSession.getAdminId().equals(found.get("_id"));
-            if (found != null && !isSelf) {
-                throw new IllegalArgumentException("Ya existe un usuario con ese nombre.");
-            }
-        }
+        UserNames.checkFree(name, COLLECTION, "_id", AdminSession.getAdminId());
     }
 
     private com.mongodb.client.MongoCollection<Document> collection() {

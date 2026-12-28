@@ -55,6 +55,9 @@ public class DeliveryService {
             throw new IllegalArgumentException("El repartidor no está disponible.");
         }
 
+        if (!ASSIGNED.equals(current)) {
+            orderService.changeStatus(orderId, ASSIGNED);
+        }
         MongoCollection<Document> assignments = collection(ASSIGNMENTS);
         assignments.deleteMany(Filters.eq("orderId", orderId));
         assignments.insertOne(new Document("id", nextId(assignments))
@@ -62,10 +65,6 @@ public class DeliveryService {
                 .append("driverId", driverId)
                 .append("dispatchTime", new Date())
                 .append("status", ASSIGNED));
-
-        if (!ASSIGNED.equals(current)) {
-            orderService.updateStatus(orderId, ASSIGNED);
-        }
     }
 
     public List<Document> findLoggedDriverDeliveries() {
@@ -91,7 +90,7 @@ public class DeliveryService {
         }
 
         checkTransition(assignment.getString("status"), newStatus);
-        orderService.updateStatus(orderId, newStatus);
+        orderService.changeStatus(orderId, newStatus);
         collection(ASSIGNMENTS).updateOne(
                 Filters.eq("id", assignment.get("id")),
                 Updates.set("status", newStatus));

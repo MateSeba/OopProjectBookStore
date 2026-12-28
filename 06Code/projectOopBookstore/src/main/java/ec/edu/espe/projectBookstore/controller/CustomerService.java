@@ -24,12 +24,10 @@ public class CustomerService {
     private static final String COLLECTION = "Customers";
 
     public void create(Customer customer) {
-        validate(customer);
+        CustomerValidator.validate(customer, true);
         MongoCollection<Document> customers = collection();
-
-        if (customers.countDocuments(Filters.eq("name", customer.getName())) > 0) {
-            throw new IllegalArgumentException("Ya existe un cliente con ese nombre.");
-        }
+        customer.setId(0);
+        ensureUnique(customers, customer);
         customer.setId(nextId(customers));
         customers.insertOne(toDocument(customer));
     }
@@ -44,13 +42,11 @@ public class CustomerService {
                 .sort(Sorts.ascending("id")));
     }
 
-    /** Customers whose id is the text, or whose name, email or phone contain it. */
     public List<Customer> search(String text) {
         return toCustomers(collection().find(SearchFilter.matching(text, "name", "email", "phone"))
                 .sort(Sorts.ascending("id")));
     }
 
-    /** @return the customer, or null if there is none with that id. */
     public Customer findById(int id) {
         Document document = collection().find(Filters.eq("id", id)).first();
         return document == null ? null : fromDocument(document);
@@ -60,10 +56,6 @@ public class CustomerService {
     return findById(Integer.parseInt(UserLogin.getIdUser()));
     }
 
-    /**
-     * Saves the changes of a customer. The password inside the customer is the NEW
-     * password in plain text: if it is blank, the stored password is not touched.
-     */
     public void update(Customer customer) {
         boolean changePassword = customer.getPassword() != null && !customer.getPassword().isBlank();
         CustomerValidator.validate(customer, changePassword);
@@ -76,7 +68,6 @@ public class CustomerService {
                 Updates.set("phone", customer.getPhone()),
                 Updates.set("birthDate", toDate(customer.getBirthDate())),
                 Updates.set("address", addressDocument(customer.getAddress()))));
-        // Customers saved before the birth date existed still have the old "age" field
         changes.add(Updates.unset("age"));
         if (changePassword) {
             changes.add(Updates.set("password", PasswordCipher.encrypt(customer.getPassword())));
@@ -99,13 +90,11 @@ public class CustomerService {
         }
     }
 
-    /** The name and the email (used to log in) cannot belong to another customer. */
     private void ensureUnique(MongoCollection<Document> customers, Customer customer) {
         Bson anotherCustomer = Filters.ne("id", customer.getId());
-        if (customers.countDocuments(Filters.and(Filters.eq("name", customer.getName()), anotherCustomer)) > 0) {
-            throw new IllegalArgumentException("Otro cliente ya tiene ese nombre.");
-        }
-        if (customers.countDocuments(Filters.and(Filters.eq("email", customer.getEmail()), anotherCustomer)) > 0) {
+        UserNames.checkFree(customer.getName(), COLLECTION, "id", customer.getId());
+        if (customers.countDocuments(Filters.and(Filters.regex("email", Pattern.compile("^" + Pattern.quote(customer.getEmail().trim()) + "$",
+                Pattern.CASE_INSENSITIVE)), anotherCustomer)) > 0) {
             throw new IllegalArgumentException("Otro cliente ya usa ese correo.");
         }
     }
@@ -129,7 +118,6 @@ public class CustomerService {
                 a == null ? "" : a.getString("sector"),
                 a == null ? "" : a.getString("reference"));
         Number id = (Number) document.get("id");
-        // The password stays encrypted: it is never needed (nor shown) when listing.
         return new Customer(
                 id == null ? 0 : id.intValue(),
                 document.getString("name"),
@@ -140,28 +128,17 @@ public class CustomerService {
                 address);
     }
 
-    /** Birth date stored in Atlas as a BSON date (midnight UTC, so it never shifts a day). */
     private LocalDate readBirthDate(Document document) {
         Date stored = document.getDate("birthDate");
         if (stored != null) {
             return stored.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
         }
-        // Old customers only have "age": an approximate date is used until they are edited.
         Number age = (Number) document.get("age");
         return age == null ? null : LocalDate.now().minusYears(age.intValue());
     }
 
     private Date toDate(LocalDate birthDate) {
         return Date.from(birthDate.atStartOfDay(ZoneOffset.UTC).toInstant());
-    }
-
-    private void validate(Customer customer) {
-        if (customer.getName() == null || customer.getName().isBlank()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacío.");
-        }
-        if (customer.getEmail() == null || !customer.getEmail().contains("@")) {
-            throw new IllegalArgumentException("El correo no es válido.");
-        }
     }
 
     private int nextId(MongoCollection<Document> customers) {

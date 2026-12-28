@@ -8,7 +8,6 @@ import ec.edu.espe.projectBookstore.model.Address;
 import ec.edu.espe.projectBookstore.model.Customer;
 import ec.edu.espe.projectBookstore.controller.UserLogin;
 import ec.edu.espe.projectBookstore.controller.CustomerService;
-import ec.edu.espe.projectBookstore.controller.PasswordCipher;
 
 /**
  *
@@ -45,7 +44,8 @@ public class FrmMenuCustomerEditInformation extends javax.swing.JFrame {
         jTextField2.setText(customer.getName());
         jTextField3.setText(customer.getEmail());
         jTextField4.setText(customer.getPhone());
-        pwdPassword.setText(PasswordCipher.decrypt(customer.getPassword()));
+        pwdPassword.setText("");
+        pwdPassword.setToolTipText("Déjalo vacío para mantener la contraseña actual");
         dpBirthDate1.setDate(customer.getBirthDate());
         showAddress(customer.getAddress());
     }
